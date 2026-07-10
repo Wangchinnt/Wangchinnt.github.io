@@ -1,23 +1,11 @@
-import useInView from '../hooks/useInView';
 import { useI18n } from '../context/I18nContext';
+import Section from './Section';
 
 export default function About() {
   const { t } = useI18n();
-  const [ref, inView] = useInView();
 
   return (
-    <section id="about" ref={ref} style={{
-      padding: '60px 0', borderTop: '1px solid var(--border)',
-      opacity: inView ? 1 : 0, transform: inView ? 'translateY(0)' : 'translateY(24px)',
-      transition: 'opacity 0.6s ease, transform 0.6s ease',
-    }}>
-      <div style={{
-        display: 'inline-block', fontFamily: "'JetBrains Mono',monospace", fontSize: 13,
-        color: 'var(--section-about)', background: 'var(--chip-bg)',
-        padding: '5px 12px', borderRadius: 20, marginBottom: 16
-      }}>
-        {t.aboutBadge}
-      </div>
+    <Section id="about" badge={t.aboutBadge} badgeColor="var(--section-about)">
       <p style={{ fontSize: 19, lineHeight: 1.7, color: 'var(--muted-strong)', maxWidth: 640, margin: '0 0 28px' }}>
         {t.aboutBio}
       </p>
@@ -57,6 +45,6 @@ export default function About() {
           </span>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

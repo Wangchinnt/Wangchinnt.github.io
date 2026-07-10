@@ -1,32 +1,31 @@
 import { useState } from 'react';
-import useInView from '../hooks/useInView';
 import { useI18n } from '../context/I18nContext';
+import Section from './Section';
+import emailjs from '@emailjs/browser';
 
 export default function Contact() {
   const { t } = useI18n();
-  const [ref, inView] = useInView();
   const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [status, setStatus] = useState(null);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio inquiry from ${form.name || 'a visitor'}`);
-    const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
-    window.location.href = `mailto:tqchien@ictu.edu.vn?subject=${subject}&body=${body}`;
+    setStatus('sending');
+    emailjs.sendForm(
+      import.meta.env.VITE_EMAILJS_SERVICE_ID,
+      import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+      e.target,
+      import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+    )
+      .then(() => {
+        setStatus('sent');
+        setForm({ name: '', email: '', message: '' });
+      })
+      .catch(() => setStatus('error'));
   };
 
   return (
-    <section id="contact" ref={ref} style={{
-      padding: '80px 0 40px', borderTop: '1px solid var(--border)',
-      opacity: inView ? 1 : 0, transform: inView ? 'translateY(0)' : 'translateY(24px)',
-      transition: 'opacity 0.6s ease, transform 0.6s ease',
-    }}>
-      <div style={{
-        display: 'inline-block', fontFamily: "'JetBrains Mono',monospace", fontSize: 13,
-        color: 'var(--section-contact)', background: 'var(--chip-bg)',
-        padding: '5px 12px', borderRadius: 20, marginBottom: 20
-      }}>
-        {t.contactBadge}
-      </div>
+    <Section id="contact" badge={t.contactBadge} badgeColor="var(--section-contact)">
       <h2 style={{ fontSize: 38, fontWeight: 800, margin: '0 0 20px', letterSpacing: '-0.01em' }}>
         {t.contactHeading}
       </h2>
@@ -36,7 +35,7 @@ export default function Contact() {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40, alignItems: 'start' }}>
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14, maxWidth: 420 }}>
           <input
-            type="text" placeholder={t.formName} value={form.name}
+            type="text" name="from_name" placeholder={t.formName} value={form.name}
             onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
             required
             style={{
@@ -49,7 +48,7 @@ export default function Contact() {
             onBlur={e => e.currentTarget.style.borderColor = ''}
           />
           <input
-            type="email" placeholder={t.formEmail} value={form.email}
+            type="email" name="reply_to" placeholder={t.formEmail} value={form.email}
             onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
             required
             style={{
@@ -62,7 +61,7 @@ export default function Contact() {
             onBlur={e => e.currentTarget.style.borderColor = ''}
           />
           <textarea
-            placeholder={t.formMessage} value={form.message}
+            name="message" placeholder={t.formMessage} value={form.message}
             onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
             required rows={4}
             style={{
@@ -75,10 +74,10 @@ export default function Contact() {
             onBlur={e => e.currentTarget.style.borderColor = ''}
           />
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
-            <button type="submit" style={{
+            <button type="submit" disabled={status === 'sending'} style={{
               fontFamily: "'Inter',sans-serif", fontWeight: 600, fontSize: 14,
-              color: 'var(--accent-contrast)', background: 'var(--accent)',
-              border: 'none', borderRadius: 6, padding: '12px 22px', cursor: 'pointer',
+              color: 'var(--accent-contrast)', background: status === 'sending' ? 'var(--muted)' : 'var(--accent)',
+              border: 'none', borderRadius: 6, padding: '12px 22px', cursor: status === 'sending' ? 'not-allowed' : 'pointer',
               transition: 'transform 0.2s ease, box-shadow 0.2s ease',
             }}
               onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(110,231,200,0.3)'; }}
@@ -96,6 +95,9 @@ export default function Contact() {
               {t.formCv}
             </a>
           </div>
+          {status === 'sending' && <div style={{ fontSize: 13, color: 'var(--muted-strong)' }}>⏳ Sending…</div>}
+          {status === 'sent' && <div style={{ fontSize: 13, color: 'var(--accent)' }}>✓ Message sent!</div>}
+          {status === 'error' && <div style={{ fontSize: 13, color: '#f28fd0' }}>✗ Failed — try email directly below.</div>}
           <div style={{ fontSize: 12.5, color: 'var(--muted)' }}>{t.formNote}</div>
         </form>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12, fontFamily: "'JetBrains Mono',monospace", fontSize: 14.5 }}>
@@ -142,6 +144,6 @@ export default function Contact() {
           </a>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

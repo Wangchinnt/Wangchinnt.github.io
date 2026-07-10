@@ -1,6 +1,6 @@
-import useInView from '../hooks/useInView';
 import { useTheme } from '../context/ThemeContext';
 import { useI18n } from '../context/I18nContext';
+import Section from './Section';
 
 const projectColorsDark = ['#f28fd0', '#8fb8ff', '#f6b26b'];
 const projectColorsLight = ['#b23f8f', '#3b6fd6', '#c2670f'];
@@ -15,32 +15,19 @@ export default function Projects() {
   const { theme } = useTheme();
   const { t } = useI18n();
   const isDark = theme === 'dark';
-  const [ref, inView] = useInView();
   const colors = isDark ? projectColorsDark : projectColorsLight;
 
   const projects = t.projects.map((p, i) => ({ ...p, ...projectStatic[i], color: colors[i], icon: projectIcons[i] }));
 
   return (
-    <section id="work" ref={ref} style={{
-      padding: '60px 0', borderTop: '1px solid var(--border)',
-      opacity: inView ? 1 : 0, transform: inView ? 'translateY(0)' : 'translateY(24px)',
-      transition: 'opacity 0.6s ease, transform 0.6s ease',
-    }}>
-      <div style={{
-        display: 'inline-block', fontFamily: "'JetBrains Mono',monospace", fontSize: 13,
-        color: 'var(--section-work)', background: 'var(--chip-bg)',
-        padding: '5px 12px', borderRadius: 20, marginBottom: 28
-      }}>
-        {t.workBadge}
-      </div>
+    <Section id="work" badge={t.workBadge} badgeColor="var(--section-work)">
       <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
         {projects.map((proj, i) => (
           <div key={i} style={{
             display: 'block', padding: 28,
             border: '1px solid var(--border)', borderTop: `3px solid ${proj.color}`,
             borderRadius: 10, background: 'var(--card-bg)',
-            opacity: inView ? 1 : 0, transform: inView ? 'translateY(0)' : 'translateY(16px)',
-            transition: `opacity 0.5s ease ${i * 0.1}s, transform 0.5s ease ${i * 0.1}s, box-shadow 0.25s ease`,
+            transition: 'box-shadow 0.25s ease, transform 0.25s ease',
             cursor: 'default',
           }}
             onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.12)'; }}
@@ -98,6 +85,6 @@ export default function Projects() {
           </div>
         ))}
       </div>
-    </section>
+    </Section>
   );
 }

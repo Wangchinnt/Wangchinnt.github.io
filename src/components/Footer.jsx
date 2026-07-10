@@ -5,7 +5,7 @@ export default function Footer() {
 
   return (
     <footer style={{
-      paddingTop: 40, fontFamily: "'JetBrains Mono',monospace",
+      paddingTop: 44, fontFamily: "'JetBrains Mono',monospace",
       fontSize: 12, color: 'var(--muted)'
     }}>
       {t.footer}
