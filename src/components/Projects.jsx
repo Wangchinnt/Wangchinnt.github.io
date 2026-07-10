@@ -23,8 +23,8 @@ export default function Projects() {
     <Section id="work" badge={t.workBadge} badgeColor="var(--section-work)">
       <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
         {projects.map((proj, i) => (
-          <div key={i} style={{
-            display: 'block', padding: 28,
+          <div key={i} className="proj-card" style={{
+            display: 'block',
             border: '1px solid var(--border)', borderTop: `3px solid ${proj.color}`,
             borderRadius: 10, background: 'var(--card-bg)',
             transition: 'box-shadow 0.25s ease, transform 0.25s ease',
@@ -32,7 +32,7 @@ export default function Projects() {
           }}
             onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.12)'; }}
             onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = ''; }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 20, marginBottom: 6 }}>
+            <div className="proj-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 20, marginBottom: 6 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <span style={{
                   width: 34, height: 34, borderRadius: 9, background: proj.color,

@@ -61,7 +61,7 @@ export default function Baymax({ enabled }) {
   if (!enabled) return null;
 
   return (
-    <div style={{
+    <div className="baymax-widget" style={{
       position: 'fixed', right: 24, bottom: 24,
       zIndex: 20, pointerEvents: 'none',
     }}>

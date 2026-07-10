@@ -9,7 +9,7 @@ export default function About() {
       <p style={{ fontSize: 19, lineHeight: 1.7, color: 'var(--muted-strong)', maxWidth: 640, margin: '0 0 28px' }}>
         {t.aboutBio}
       </p>
-      <div style={{ display: 'grid', gridTemplateColumns: '140px 1fr', gap: 20, maxWidth: 640, marginBottom: 28 }}>
+      <div className="meta-row" style={{ maxWidth: 640, marginBottom: 28 }}>
         <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 13, color: 'var(--muted)' }}>
           2021 — 2025
         </div>
@@ -18,7 +18,7 @@ export default function About() {
           <div style={{ fontSize: 14, color: 'var(--muted)', marginTop: 2 }}>{t.school}</div>
         </div>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: '140px 1fr', gap: 20, maxWidth: 640 }}>
+      <div className="meta-row" style={{ maxWidth: 640 }}>
         <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 13, color: 'var(--muted)' }}>
           {t.languagesLabel}
         </div>

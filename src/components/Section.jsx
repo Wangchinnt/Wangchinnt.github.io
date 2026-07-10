@@ -4,11 +4,10 @@ export default function Section({ id, badge, badgeColor, children, style }) {
   const [ref, inView] = useInView();
 
   return (
-    <section id={id} ref={ref} style={{
+    <section id={id} ref={ref} className="section-card" style={{
       background: 'var(--card-bg)',
       border: '1px solid var(--border)',
       borderRadius: 14,
-      padding: 32,
       marginBottom: 28,
       opacity: inView ? 1 : 0,
       transform: inView ? 'translateY(0)' : 'translateY(20px)',

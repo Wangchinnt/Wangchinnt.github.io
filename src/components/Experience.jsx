@@ -8,8 +8,7 @@ export default function Experience() {
     <Section id="experience" badge={t.experienceBadge} badgeColor="var(--section-experience)">
       <div style={{ display: 'flex', flexDirection: 'column' }}>
         {t.experience.map((job, i) => (
-          <div key={i} style={{
-            display: 'grid', gridTemplateColumns: '140px 1fr', gap: 24,
+          <div key={i} className="xp-row" style={{
             padding: '22px 0', borderTop: '1px solid var(--border-soft)',
           }}>
             <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 13, color: 'var(--muted)' }}>

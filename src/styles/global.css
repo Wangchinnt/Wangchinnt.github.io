@@ -77,6 +77,53 @@ footer a:hover {
   text-decoration: none;
 }
 
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 32px 48px;
+  min-height: 100vh;
+}
+
+.section-card {
+  padding: 32px;
+}
+
+.proj-card {
+  padding: 28px;
+}
+
+.meta-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 20px;
+}
+
+.xp-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 24px;
+}
+
+.honor-row {
+  display: grid;
+  grid-template-columns: 34px 100px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.nav-actions {
+  gap: 20px;
+}
+
+.nav-btn {
+  font-size: 12px;
+  padding: 7px 12px;
+}
+
+.footer-inner {
+  padding: 40px 32px 28px;
+}
+
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr 280px;
@@ -123,6 +170,57 @@ footer a:hover {
   .contact-grid {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+
+  .container {
+    padding: 0 20px 40px;
+  }
+
+  .section-card {
+    padding: 22px 18px;
+  }
+
+  .proj-card {
+    padding: 20px 16px;
+  }
+
+  .meta-row,
+  .xp-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .honor-row {
+    grid-template-columns: 34px 1fr;
+  }
+
+  .honor-row > div:last-child {
+    grid-column: 2;
+  }
+
+  .proj-head {
+    flex-wrap: wrap;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .nav-btn {
+    font-size: 11px;
+    padding: 6px 9px;
+  }
+
+  .footer-inner {
+    padding: 32px 20px 22px;
+  }
+
+  .baymax-widget {
+    display: none;
   }
 }
 

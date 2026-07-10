@@ -12,9 +12,7 @@ export default function Honors() {
     <Section id="honors" badge={t.honorsBadge} badgeColor="var(--section-honors)">
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         {honors.map((honor, i) => (
-          <div key={i} style={{
-            display: 'grid', gridTemplateColumns: '34px 100px 1fr', gap: 16, alignItems: 'start',
-          }}>
+          <div key={i} className="honor-row">
             <span style={{
               width: 34, height: 34, borderRadius: 9, background: 'var(--chip-bg)',
               display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16,

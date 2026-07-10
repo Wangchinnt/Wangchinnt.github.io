@@ -20,7 +20,7 @@ export default function Navbar({ funMode, onToggleFun }) {
           <span style={{ fontSize: 14.5, fontWeight: 700, color: 'var(--fg)', letterSpacing: '-0.01em' }}>
             Ta Quang Chien
           </span>
-          <span style={{
+          <span className="brand-sub" style={{
             fontFamily: "'JetBrains Mono',monospace", fontSize: 11,
             color: 'var(--accent)', letterSpacing: '0.02em'
           }}>
@@ -28,7 +28,7 @@ export default function Navbar({ funMode, onToggleFun }) {
           </span>
         </span>
       </a>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 20, fontSize: 14 }}>
+      <div className="nav-actions" style={{ display: 'flex', alignItems: 'center', fontSize: 14 }}>
         <div className="nav-links" style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
         <a href="#about" style={{ color: 'var(--muted)', paddingBottom: 4, borderBottom: '2px solid transparent', transition: 'color 0.2s, border-color 0.25s' }}
           onMouseEnter={e => { e.target.style.color = 'var(--section-about)'; e.target.style.borderColor = 'var(--section-about)'; }}
@@ -51,10 +51,10 @@ export default function Navbar({ funMode, onToggleFun }) {
           {t.navContact}
         </a>
         </div>
-        <button onClick={toggleLang} style={{
-          fontFamily: "'JetBrains Mono',monospace", fontSize: 12, color: 'var(--fg)',
+        <button onClick={toggleLang} className="nav-btn" style={{
+          fontFamily: "'JetBrains Mono',monospace", color: 'var(--fg)',
           background: 'transparent', border: '1px solid var(--border)', borderRadius: 6,
-          padding: '7px 12px', cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0,
+          cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0,
           transition: 'transform 0.15s, border-color 0.2s'
         }}
           onMouseEnter={e => e.target.style.borderColor = 'var(--accent)'}
@@ -63,10 +63,10 @@ export default function Navbar({ funMode, onToggleFun }) {
           onMouseUp={e => e.target.style.transform = ''}>
           {lang === 'en' ? 'VI' : 'EN'}
         </button>
-        <button onClick={toggleTheme} style={{
-          fontFamily: "'JetBrains Mono',monospace", fontSize: 12, color: 'var(--fg)',
+        <button onClick={toggleTheme} className="nav-btn" style={{
+          fontFamily: "'JetBrains Mono',monospace", color: 'var(--fg)',
           background: 'transparent', border: '1px solid var(--border)', borderRadius: 6,
-          padding: '7px 12px', cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0,
+          cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0,
           transition: 'transform 0.15s, border-color 0.2s'
         }}
           onMouseEnter={e => e.target.style.borderColor = 'var(--accent)'}
@@ -75,11 +75,11 @@ export default function Navbar({ funMode, onToggleFun }) {
           onMouseUp={e => e.target.style.transform = ''}>
           {theme === 'dark' ? '☾ Dark' : '☀ Light'}
         </button>
-        <button onClick={onToggleFun} style={{
-          fontFamily: "'JetBrains Mono',monospace", fontSize: 12,
+        <button onClick={onToggleFun} className="nav-btn" style={{
+          fontFamily: "'JetBrains Mono',monospace",
           color: funMode ? 'var(--accent)' : 'var(--muted)',
           background: 'transparent', border: '1px solid var(--border)', borderRadius: 6,
-          padding: '7px 12px', cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0,
+          cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0,
           transition: 'transform 0.15s, border-color 0.2s'
         }}
           onMouseEnter={e => e.target.style.borderColor = 'var(--accent)'}

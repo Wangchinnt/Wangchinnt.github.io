@@ -13,7 +13,7 @@ export default function Footer() {
 
   return (
     <footer style={{ borderTop: '1px solid var(--border)', marginTop: 40 }}>
-      <div style={{ maxWidth: 900, margin: '0 auto', padding: '40px 32px 28px' }}>
+      <div className="footer-inner" style={{ maxWidth: 900, margin: '0 auto' }}>
         <div style={{
           display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start',
           gap: 32, flexWrap: 'wrap', marginBottom: 32
