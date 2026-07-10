@@ -6,7 +6,7 @@ export default function Hero() {
 
   return (
     <section id="hero" style={{
-      padding: '90px 0 64px', marginBottom: 44, animation: 'fadeUp 0.6s ease both',
+      padding: '90px 0 64px', marginBottom: 44, minHeight: '100vh', animation: 'fadeUp 0.6s ease both',
       display: 'grid', gridTemplateColumns: '1fr 200px', gap: 40, alignItems: 'center'
     }}>
       <div>
