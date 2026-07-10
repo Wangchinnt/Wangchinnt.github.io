@@ -1,0 +1,94 @@
+{
+  "navAbout": "Giới thiệu",
+  "navWork": "Dự án",
+  "navExperience": "Kinh nghiệm",
+  "navContact": "Liên hệ",
+  "heroGreeting": "Xin chào, mình là",
+  "heroRole": "Nghiên cứu sinh ML tiềm năng — Thị giác máy tính & Hệ thống nhận diện thời gian thực",
+  "heroBio": "Tận dụng nền tảng kỹ thuật vững chắc để khám phá Thị giác máy tính, Deep Learning và Machine Learning — tập trung vào các hệ thống nhận diện thời gian thực, nhẹ và hiệu quả.",
+  "heroViewProjects": "Xem dự án →",
+  "heroGetInTouch": "Liên hệ",
+  "heroDownloadCV": "↓ Tải CV",
+  "aboutBadge": "01 / Giới thiệu",
+  "aboutBio": "Cử nhân Khoa học Máy tính (loại Giỏi) từ Trường Đại học Công nghệ - ĐHQGHN, hiện là Giảng viên tập sự và song song xây dựng các hệ thống thị giác máy tính. Thích biến ý tưởng nghiên cứu thành sản phẩm chạy được trong thời gian thực.",
+  "degree": "Cử nhân Khoa học Máy tính (loại Giỏi)",
+  "school": "Trường Đại học Công nghệ - ĐHQGHN, Hà Nội",
+  "languagesLabel": "Ngôn ngữ",
+  "langVi": "Tiếng Việt — Bản ngữ",
+  "langEn": "Tiếng Anh — Thành thạo chuyên môn",
+  "skillsBadge": "02 / Công nghệ",
+  "workBadge": "03 / Dự án tiêu biểu",
+  "code": "Mã nguồn",
+  "demo": "Demo",
+  "experienceBadge": "04 / Kinh nghiệm",
+  "honorsBadge": "05 / Giải thưởng",
+  "contactBadge": "06 / Liên hệ",
+  "contactHeading": "Cùng xây dựng điều gì đó.",
+  "contactBio": "Sẵn sàng cho cơ hội học Thạc sĩ và hợp tác nghiên cứu trong lĩnh vực Thị giác máy tính & ML — liên hệ với mình bất cứ lúc nào.",
+  "formName": "Tên của bạn",
+  "formEmail": "Email của bạn",
+  "formMessage": "Lời nhắn",
+  "formSend": "Gửi email →",
+  "formCv": "↓ CV của tôi",
+  "formNote": "Mở ứng dụng email của bạn, gửi tới tqchien@ictu.edu.vn.",
+  "footer": "© 2026 Tạ Quang Chiến",
+  "skillGroupLabels": ["Ngôn ngữ lập trình", "AI & Framework", "Công cụ & Nền tảng"],
+  "projects": [
+    {
+      "name": "Q-Med: Nền tảng sức khỏe số ứng dụng AI",
+      "period": "Đầu 2026 — Hiện tại",
+      "topic": "Thị giác máy tính · rPPG · Y tế",
+      "points": [
+        "Theo dõi sức khỏe không tiếp xúc bằng rPPG (remote photoplethysmography).",
+        "Trích xuất chỉ số sinh tồn từ video: nhịp tim, ước lượng huyết áp, phát hiện căng thẳng thời gian thực.",
+        "Top 50 toàn quốc tại Hackathon Harvard Health Systems Innovation Lab lần thứ 7 (Vietnam Hub)."
+      ]
+    },
+    {
+      "name": "Hệ thống giám sát thi cử tự động",
+      "period": "Tháng 3/2026",
+      "topic": "Thị giác máy tính · Nhận diện hành vi",
+      "points": [
+        "Phát hiện gian lận thi cử thời gian thực (dùng điện thoại, trao đổi tài liệu).",
+        "So sánh mô hình một tầng YOLOv11L với pipeline hai tầng YOLOv11L + MobileNetV3.",
+        "Pipeline hai tầng: ~92% độ chính xác ở 12–18 FPS; chỉ YOLO: ~85% độ chính xác ở 25–30 FPS."
+      ]
+    },
+    {
+      "name": "KidGames: Game giáo dục 2D trên di động",
+      "period": "Tháng 9/2024 — Tháng 5/2025",
+      "topic": "Đồ án tốt nghiệp · Phát triển độc lập",
+      "points": [
+        "Game Android tương tác cho học sinh lớp 1, xây dựng bằng Unity (C#) và DoTween.",
+        "Hoạt động offline-first với SQLite3, đồng bộ đám mây qua Firebase.",
+        "Bảo vệ đồ án thành công; thể hiện năng lực phát triển full-stack."
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "period": "Tháng 1/2026 — Hiện tại",
+      "role": "Giảng viên tập sự",
+      "company": "ICTU — Khoa Công nghệ Thông tin",
+      "points": [
+        "Hướng dẫn sinh viên trong các buổi thực hành, nâng cao kỹ năng debug và tư duy thuật toán.",
+        "Hỗ trợ công tác học vụ, hậu cần môn học và tài liệu giảng dạy.",
+        "Thực hiện tổng quan tài liệu về các xu hướng AI mới cho khoa."
+      ]
+    },
+    {
+      "period": "Tháng 6/2025 — Tháng 11/2025",
+      "role": "Thực tập sinh Prompt Engineer",
+      "company": "Cennos Asia LLC (Generative AI)",
+      "points": [
+        "Thành thạo công cụ Generative AI (Presti.ai) để tối ưu quy trình dựng hình sản phẩm.",
+        "Phối hợp với đội Marketing để chuyển yêu cầu nghiệp vụ thành prompt kỹ thuật.",
+        "Đóng góp vào pipeline tự động hóa tạo nội dung bằng AI."
+      ]
+    }
+  ],
+  "honors": [
+    { "year": "T4/2026", "title": "Top 50 Chung kết, Hackathon Harvard Health Systems Innovation Lab lần thứ 7", "org": "Vietnam Hub — đồng tổ chức bởi Harvard T.H. Chan School of Public Health, ĐH Y Hà Nội & ĐH Phenikaa" },
+    { "year": "2020", "title": "Giải Nhì Cuộc thi Khoa học Kỹ thuật Quốc gia", "org": "Bộ Giáo dục và Đào tạo" }
+  ]
+}

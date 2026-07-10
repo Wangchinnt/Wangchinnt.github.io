@@ -1,0 +1,5 @@
+node_modules
+dist
+extract-assets.mjs
+source.html
+decoded-template.html

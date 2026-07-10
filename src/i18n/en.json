@@ -1,0 +1,94 @@
+{
+  "navAbout": "About",
+  "navWork": "Work",
+  "navExperience": "Experience",
+  "navContact": "Contact",
+  "heroGreeting": "Hi, I'm",
+  "heroRole": "Aspiring ML Researcher — Computer Vision & Real-Time Detection Systems",
+  "heroBio": "Leveraging a strong engineering background to explore Computer Vision, Deep Learning and Machine Learning — with a focus on lightweight, real-time detection systems.",
+  "heroViewProjects": "View projects →",
+  "heroGetInTouch": "Get in touch",
+  "heroDownloadCV": "↓ Download CV",
+  "aboutBadge": "01 / About",
+  "aboutBio": "Computer Science graduate (Honors) from VNU University of Engineering and Technology, now working as a Junior Lecturer while building computer-vision systems on the side. I like turning research ideas into things that run in real time.",
+  "degree": "B.Sc. Computer Science (Honors)",
+  "school": "VNU University of Engineering and Technology, Ha Noi",
+  "languagesLabel": "Languages",
+  "langVi": "Vietnamese — Native",
+  "langEn": "English — Professional working proficiency",
+  "skillsBadge": "02 / Stack",
+  "workBadge": "03 / Projects",
+  "code": "Code",
+  "demo": "Demo",
+  "experienceBadge": "04 / Experience",
+  "honorsBadge": "05 / Honors",
+  "contactBadge": "06 / Contact",
+  "contactHeading": "Let's build something.",
+  "contactBio": "Open to Master's research opportunities and collaborations in Computer Vision & ML — reach out any time.",
+  "formName": "Your name",
+  "formEmail": "Your email",
+  "formMessage": "Message",
+  "formSend": "Send email →",
+  "formCv": "↓ My CV",
+  "formNote": "Opens your email app, addressed to tqchien@ictu.edu.vn.",
+  "footer": "© 2026 Ta Quang Chien",
+  "skillGroupLabels": ["Languages", "AI & Frameworks", "Tools & Platforms"],
+  "projects": [
+    {
+      "name": "Q-Med: AI-Powered Digital Health Platform",
+      "period": "Early 2026 — Present",
+      "topic": "Computer Vision · rPPG · Healthcare",
+      "points": [
+        "Non-contact health monitoring via remote photoplethysmography (rPPG).",
+        "Extracts vitals from video: heart rate, blood pressure estimate, real-time stress detection.",
+        "Top 50 nationwide at the 7th Harvard Health Systems Innovation Lab Hackathon (Vietnam Hub)."
+      ]
+    },
+    {
+      "name": "Automated Exam Proctoring System",
+      "period": "Mar 2026",
+      "topic": "Computer Vision · Human Action Recognition",
+      "points": [
+        "Real-time detection of academic dishonesty (phone use, material exchange) in exams.",
+        "Benchmarked single-stage YOLOv11L vs. two-stage YOLOv11L + MobileNetV3 pipeline.",
+        "Two-stage pipeline: ~92% accuracy at 12–18 FPS; YOLO-only: ~85% accuracy at 25–30 FPS."
+      ]
+    },
+    {
+      "name": "KidGames: Educational 2D Mobile Game",
+      "period": "Sep 2024 — May 2025",
+      "topic": "Undergraduate Thesis · Solo Developer",
+      "points": [
+        "Interactive Android game for 1st graders, built with Unity (C#) and DoTween.",
+        "Offline-first with SQLite3, cloud sync via Firebase.",
+        "Successfully defended thesis; demonstrates full-stack development proficiency."
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "period": "Jan 2026 — Present",
+      "role": "Junior Lecturer",
+      "company": "ICTU — Faculty of Information Technology",
+      "points": [
+        "Guide students in lab sessions, improving debugging skills and algorithmic understanding.",
+        "Support academic administration, course logistics, and teaching materials.",
+        "Conduct literature reviews on emerging AI trends for the department."
+      ]
+    },
+    {
+      "period": "Jun 2025 — Nov 2025",
+      "role": "Prompt Engineer Intern",
+      "company": "Cennos Asia LLC (Generative AI Focus)",
+      "points": [
+        "Mastered Generative AI tools (Presti.ai) to optimize product-visualization workflows.",
+        "Collaborated with Marketing to translate business requirements into technical prompts.",
+        "Contributed to an automated pipeline for AI content generation."
+      ]
+    }
+  ],
+  "honors": [
+    { "year": "Apr 2026", "title": "Top 50 Finalist, 7th Harvard Health Systems Innovation Lab Hackathon", "org": "Vietnam Hub — co-organized by Harvard T.H. Chan School of Public Health, Hanoi Medical Univ. & Phenikaa Univ." },
+    { "year": "2020", "title": "2nd Prize, National Science and Technology Contest", "org": "Ministry of Education and Training" }
+  ]
+}
