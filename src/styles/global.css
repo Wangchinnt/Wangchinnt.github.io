@@ -74,3 +74,16 @@ a:hover {
     transform: translateY(0);
   }
 }
+
+@keyframes sparkleAnim {
+  0% { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: scale(0.2) translateY(-40px); }
+}
+
+@keyframes floatBlob {
+  0% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(40px, -50px) scale(1.15); }
+  50% { transform: translate(-30px, 30px) scale(0.9); }
+  75% { transform: translate(50px, -20px) scale(1.05); }
+  100% { transform: translate(-20px, 40px) scale(1); }
+}

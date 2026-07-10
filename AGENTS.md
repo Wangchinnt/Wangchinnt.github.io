@@ -39,6 +39,14 @@ GitHub Actions workflow in `.github/workflows/deploy.yml`. On push to `main`:
 
 Repo must be named `Wangchinnt.github.io` and Pages source set to "GitHub Actions" in repo settings.
 
+## Fun effects
+
+Toggle in navbar (✦ Fun / ✦ Off), persisted to localStorage. Combines:
+- **Sparkle trail** — colored dots follow the mouse cursor, fade out on animation end
+- **Floating blobs** — 5 blurred gradient circles drift slowly in the background
+
+Both managed by `src/components/FunEffects.jsx` via DOM API (no state overhead).
+
 ## Conventions
 
 - All styling via inline `style` props + CSS variables from `global.css`. No CSS modules.

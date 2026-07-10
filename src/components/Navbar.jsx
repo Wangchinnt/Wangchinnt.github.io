@@ -1,7 +1,7 @@
 import { useTheme } from '../context/ThemeContext';
 import { useI18n } from '../context/I18nContext';
 
-export default function Navbar() {
+export default function Navbar({ funMode, onToggleFun }) {
   const { theme, toggleTheme } = useTheme();
   const { lang, t, toggleLang } = useI18n();
 
@@ -61,6 +61,19 @@ export default function Navbar() {
           onMouseDown={e => e.target.style.transform = 'scale(0.94)'}
           onMouseUp={e => e.target.style.transform = ''}>
           {theme === 'dark' ? '☾ Dark' : '☀ Light'}
+        </button>
+        <button onClick={onToggleFun} style={{
+          fontFamily: "'JetBrains Mono',monospace", fontSize: 12,
+          color: funMode ? 'var(--accent)' : 'var(--muted)',
+          background: 'transparent', border: '1px solid var(--border)', borderRadius: 6,
+          padding: '7px 12px', cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0,
+          transition: 'transform 0.15s, border-color 0.2s'
+        }}
+          onMouseEnter={e => e.target.style.borderColor = 'var(--accent)'}
+          onMouseLeave={e => e.target.style.borderColor = ''}
+          onMouseDown={e => e.target.style.transform = 'scale(0.94)'}
+          onMouseUp={e => e.target.style.transform = ''}>
+          {funMode ? '✦ Fun' : '✦ Off'}
         </button>
       </div>
     </nav>
