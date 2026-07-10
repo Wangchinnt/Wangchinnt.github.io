@@ -42,6 +42,10 @@
   --section-contact: #3b6fd6;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -86,4 +90,15 @@ a:hover {
   50% { transform: translate(-30px, 30px) scale(0.9); }
   75% { transform: translate(50px, -20px) scale(1.05); }
   100% { transform: translate(-20px, 40px) scale(1); }
+}
+
+@keyframes baymaxBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }

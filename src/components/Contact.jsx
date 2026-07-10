@@ -1,8 +1,10 @@
 import { useState } from 'react';
+import useInView from '../hooks/useInView';
 import { useI18n } from '../context/I18nContext';
 
 export default function Contact() {
   const { t } = useI18n();
+  const [ref, inView] = useInView();
   const [form, setForm] = useState({ name: '', email: '', message: '' });
 
   const handleSubmit = (e) => {
@@ -13,7 +15,11 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" style={{ padding: '80px 0 40px', borderTop: '1px solid var(--border)' }}>
+    <section id="contact" ref={ref} style={{
+      padding: '80px 0 40px', borderTop: '1px solid var(--border)',
+      opacity: inView ? 1 : 0, transform: inView ? 'translateY(0)' : 'translateY(24px)',
+      transition: 'opacity 0.6s ease, transform 0.6s ease',
+    }}>
       <div style={{
         display: 'inline-block', fontFamily: "'JetBrains Mono',monospace", fontSize: 13,
         color: 'var(--section-contact)', background: 'var(--chip-bg)',
@@ -36,8 +42,11 @@ export default function Contact() {
             style={{
               fontFamily: "'Inter',sans-serif", fontSize: 14.5, color: 'var(--fg)',
               background: 'var(--card-bg)', border: '1px solid var(--border)',
-              borderRadius: 6, padding: '12px 14px', outline: 'none'
+              borderRadius: 6, padding: '12px 14px', outline: 'none',
+              transition: 'border-color 0.2s ease',
             }}
+            onFocus={e => e.currentTarget.style.borderColor = 'var(--accent)'}
+            onBlur={e => e.currentTarget.style.borderColor = ''}
           />
           <input
             type="email" placeholder={t.formEmail} value={form.email}
@@ -46,8 +55,11 @@ export default function Contact() {
             style={{
               fontFamily: "'Inter',sans-serif", fontSize: 14.5, color: 'var(--fg)',
               background: 'var(--card-bg)', border: '1px solid var(--border)',
-              borderRadius: 6, padding: '12px 14px', outline: 'none'
+              borderRadius: 6, padding: '12px 14px', outline: 'none',
+              transition: 'border-color 0.2s ease',
             }}
+            onFocus={e => e.currentTarget.style.borderColor = 'var(--accent)'}
+            onBlur={e => e.currentTarget.style.borderColor = ''}
           />
           <textarea
             placeholder={t.formMessage} value={form.message}
@@ -56,29 +68,40 @@ export default function Contact() {
             style={{
               fontFamily: "'Inter',sans-serif", fontSize: 14.5, color: 'var(--fg)',
               background: 'var(--card-bg)', border: '1px solid var(--border)',
-              borderRadius: 6, padding: '12px 14px', outline: 'none', resize: 'vertical'
+              borderRadius: 6, padding: '12px 14px', outline: 'none', resize: 'vertical',
+              transition: 'border-color 0.2s ease',
             }}
+            onFocus={e => e.currentTarget.style.borderColor = 'var(--accent)'}
+            onBlur={e => e.currentTarget.style.borderColor = ''}
           />
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
             <button type="submit" style={{
               fontFamily: "'Inter',sans-serif", fontWeight: 600, fontSize: 14,
               color: 'var(--accent-contrast)', background: 'var(--accent)',
-              border: 'none', borderRadius: 6, padding: '12px 22px', cursor: 'pointer'
-            }}>
+              border: 'none', borderRadius: 6, padding: '12px 22px', cursor: 'pointer',
+              transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+            }}
+              onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(110,231,200,0.3)'; }}
+              onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = ''; }}>
               {t.formSend}
             </button>
             <a href="./TaQuangChien_CV.pdf" download style={{
               fontFamily: "'Inter',sans-serif", fontWeight: 600, fontSize: 14,
               color: 'var(--fg)', border: '1px solid var(--border)',
-              padding: '12px 22px', borderRadius: 6
-            }}>
+              padding: '12px 22px', borderRadius: 6,
+              transition: 'transform 0.2s ease, border-color 0.2s ease',
+            }}
+              onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.borderColor = 'var(--accent)'; }}
+              onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.borderColor = ''; }}>
               {t.formCv}
             </a>
           </div>
           <div style={{ fontSize: 12.5, color: 'var(--muted)' }}>{t.formNote}</div>
         </form>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12, fontFamily: "'JetBrains Mono',monospace", fontSize: 14.5 }}>
-          <a href="mailto:tqchien@ictu.edu.vn" style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--fg)' }}>
+          <a href="mailto:tqchien@ictu.edu.vn" style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--fg)', transition: 'color 0.2s ease' }}
+            onMouseEnter={e => e.currentTarget.style.color = 'var(--section-contact)'}
+            onMouseLeave={e => e.currentTarget.style.color = ''}>
             <span style={{
               width: 36, height: 36, borderRadius: 9, background: 'var(--chip-bg)',
               border: '1px solid var(--border)', display: 'flex', alignItems: 'center',
@@ -91,7 +114,8 @@ export default function Contact() {
             </span>
             tqchien@ictu.edu.vn
           </a>
-          <a href="https://github.com/Wangchinnt" style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--fg)' }}>
+          <a href="https://github.com/Wangchinnt" style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--fg)', transition: 'color 0.2s ease' }}
+            onMouseEnter={e => e.currentTarget.style.color = 'var(--fg)'}>
             <span style={{
               width: 36, height: 36, borderRadius: 9, background: 'var(--chip-bg)',
               border: '1px solid var(--border)', display: 'flex', alignItems: 'center',
@@ -103,7 +127,9 @@ export default function Contact() {
             </span>
             github/Wangchinnt
           </a>
-          <a href="https://linkedin.com/in/wangchinnt" style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--fg)' }}>
+          <a href="https://linkedin.com/in/wangchinnt" style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--fg)', transition: 'color 0.2s ease' }}
+            onMouseEnter={e => e.currentTarget.style.color = 'var(--section-contact)'}
+            onMouseLeave={e => e.currentTarget.style.color = ''}>
             <span style={{
               width: 36, height: 36, borderRadius: 9, background: '#0A66C2',
               display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0

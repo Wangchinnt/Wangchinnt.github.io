@@ -90,5 +90,14 @@
   "honors": [
     { "year": "Apr 2026", "title": "Top 50 Finalist, 7th Harvard Health Systems Innovation Lab Hackathon", "org": "Vietnam Hub — co-organized by Harvard T.H. Chan School of Public Health, Hanoi Medical Univ. & Phenikaa Univ." },
     { "year": "2020", "title": "2nd Prize, National Science and Technology Contest", "org": "Ministry of Education and Training" }
-  ]
+  ],
+  "baymax": {
+    "hero": "Welcome! I'm Baymax, your personal tour guide 🤖",
+    "about": "CS with Honors — smart AND humble. Love it!",
+    "skills": "Python, YOLO, Docker... bro's got range!",
+    "projects": "These projects? Absolute fire. 🔥 Click around!",
+    "experience": "Lecturing by day, building CV by night. Respect.",
+    "honors": "Harvard finalist? That's huge! 🏆",
+    "contact": "Say hi! I don't bite. (Much 😄)"
+  }
 }

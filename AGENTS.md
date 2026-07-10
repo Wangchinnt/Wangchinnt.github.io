@@ -47,6 +47,22 @@ Toggle in navbar (✦ Fun / ✦ Off), persisted to localStorage. Combines:
 
 Both managed by `src/components/FunEffects.jsx` via DOM API (no state overhead).
 
+## Baymax companion
+
+`src/components/Baymax.jsx` — fixed bottom-left SVG buddy. Uses `IntersectionObserver` to detect active section and shows a speech bubble with contextual comment (EN/VI via i18n). Idle bounce animation. Toggled together with Fun mode.
+
+## Animations
+
+- **Hero**: `fadeUp` entrance + gradient `shimmer` on name (4s loop)
+- **About / Skills / Projects / Experience / Honors / Contact**: scroll-triggered `fadeUpSlide` via `IntersectionObserver` (`src/hooks/useInView.js`)
+- **Skills tags**: staggered entrance (delay per item)
+- **Project cards**: staggered + hover lift (`translateY(-3px)` + shadow)
+- **Buttons**: hover lift + underline accent
+- **Chips/badges**: hover scale + border accent
+- **Contact inputs**: focus accent border
+- **Social links**: hover accent color
+- `html { scroll-behavior: smooth; }`
+
 ## Conventions
 
 - All styling via inline `style` props + CSS variables from `global.css`. No CSS modules.

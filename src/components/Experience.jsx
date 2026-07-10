@@ -1,10 +1,16 @@
+import useInView from '../hooks/useInView';
 import { useI18n } from '../context/I18nContext';
 
 export default function Experience() {
   const { t } = useI18n();
+  const [ref, inView] = useInView();
 
   return (
-    <section id="experience" style={{ padding: '60px 0', borderTop: '1px solid var(--border)' }}>
+    <section id="experience" ref={ref} style={{
+      padding: '60px 0', borderTop: '1px solid var(--border)',
+      opacity: inView ? 1 : 0, transform: inView ? 'translateY(0)' : 'translateY(24px)',
+      transition: 'opacity 0.6s ease, transform 0.6s ease',
+    }}>
       <div style={{
         display: 'inline-block', fontFamily: "'JetBrains Mono',monospace", fontSize: 13,
         color: 'var(--section-experience)', background: 'var(--chip-bg)',
@@ -16,7 +22,9 @@ export default function Experience() {
         {t.experience.map((job, i) => (
           <div key={i} style={{
             display: 'grid', gridTemplateColumns: '140px 1fr', gap: 24,
-            padding: '22px 0', borderTop: '1px solid var(--border-soft)'
+            padding: '22px 0', borderTop: '1px solid var(--border-soft)',
+            opacity: inView ? 1 : 0, transform: inView ? 'translateY(0)' : 'translateY(12px)',
+            transition: `opacity 0.5s ease ${i * 0.1}s, transform 0.5s ease ${i * 0.1}s`,
           }}>
             <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 13, color: 'var(--muted)' }}>
               {job.period}

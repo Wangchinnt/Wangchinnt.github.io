@@ -12,6 +12,7 @@ import Honors from './components/Honors';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import FunEffects from './components/FunEffects';
+import Baymax from './components/Baymax';
 
 export default function App() {
   const [funMode, setFunMode] = useState(() => {
@@ -43,6 +44,7 @@ export default function App() {
             <Footer />
           </div>
           <FunEffects enabled={funMode} />
+          <Baymax enabled={funMode} />
         </I18nProvider>
       </ThemeProvider>
     </HelmetProvider>

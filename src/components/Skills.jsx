@@ -1,3 +1,4 @@
+import useInView from '../hooks/useInView';
 import { useTheme } from '../context/ThemeContext';
 import { useI18n } from '../context/I18nContext';
 
@@ -13,6 +14,7 @@ export default function Skills() {
   const { theme } = useTheme();
   const { t } = useI18n();
   const isDark = theme === 'dark';
+  const [ref, inView] = useInView();
 
   const groupHueSets = isDark
     ? ['#6ee7c8', '#8fb8ff', '#f6b26b']
@@ -25,7 +27,11 @@ export default function Skills() {
   ];
 
   return (
-    <section id="skills" style={{ padding: '60px 0', borderTop: '1px solid var(--border)' }}>
+    <section id="skills" ref={ref} style={{
+      padding: '60px 0', borderTop: '1px solid var(--border)',
+      opacity: inView ? 1 : 0, transform: inView ? 'translateY(0)' : 'translateY(24px)',
+      transition: 'opacity 0.6s ease, transform 0.6s ease',
+    }}>
       <div style={{
         display: 'inline-block', fontFamily: "'JetBrains Mono',monospace", fontSize: 13,
         color: 'var(--section-skills)', background: 'var(--chip-bg)',
@@ -35,7 +41,10 @@ export default function Skills() {
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 32 }}>
         {skills.map((group, gi) => (
-          <div key={gi}>
+          <div key={gi} style={{
+            opacity: inView ? 1 : 0, transform: inView ? 'translateY(0)' : 'translateY(16px)',
+            transition: `opacity 0.5s ease ${gi * 0.1}s, transform 0.5s ease ${gi * 0.1}s`,
+          }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
               <span style={{
                 width: 8, height: 8, borderRadius: '50%',
@@ -48,8 +57,13 @@ export default function Skills() {
                 <span key={ii} style={{
                   fontFamily: "'JetBrains Mono',monospace", fontSize: 12.5,
                   color: item.color, background: 'var(--chip-bg)',
-                  border: '1px solid var(--border)', padding: '6px 10px', borderRadius: 5
-                }}>
+                  border: '1px solid var(--border)', padding: '6px 10px', borderRadius: 5,
+                  opacity: inView ? 1 : 0, transform: inView ? 'translateY(0)' : 'translateY(12px)',
+                  transition: `opacity 0.4s ease ${(gi * 0.1 + ii * 0.06)}s, transform 0.4s ease ${(gi * 0.1 + ii * 0.06)}s, border-color 0.2s`,
+                  cursor: 'default',
+                }}
+                  onMouseEnter={e => { e.currentTarget.style.borderColor = item.color; e.currentTarget.style.transform = 'translateY(-2px)'; }}
+                  onMouseLeave={e => { e.currentTarget.style.borderColor = ''; e.currentTarget.style.transform = ''; }}>
                   {item.label}
                 </span>
               ))}
