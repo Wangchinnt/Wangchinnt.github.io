@@ -1,5 +1,6 @@
 import { useTheme } from '../context/ThemeContext';
 import { useI18n } from '../context/I18nContext';
+import Logo from './Logo';
 
 export default function Navbar({ funMode, onToggleFun }) {
   const { theme, toggleTheme } = useTheme();
@@ -8,16 +9,27 @@ export default function Navbar({ funMode, onToggleFun }) {
   return (
     <nav style={{
       display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-      padding: '28px 0', position: 'sticky', top: 0,
-      background: 'var(--nav-bg)', backdropFilter: 'blur(8px)', zIndex: 10
+      padding: '16px 0', position: 'sticky', top: 0,
+      background: 'var(--nav-bg)', backdropFilter: 'blur(8px)', zIndex: 10,
+      borderBottom: '1px solid var(--border-soft)'
     }}>
-      <span style={{
-        fontFamily: "'JetBrains Mono',monospace", fontSize: 14,
-        color: 'var(--accent)', letterSpacing: '0.02em'
-      }}>
-        Wangchinn.t()
-      </span>
+      <a href="#hero" style={{ display: 'flex', alignItems: 'center', gap: 10 }}
+        onMouseEnter={e => e.currentTarget.style.textDecoration = 'none'}>
+        <Logo size={30} />
+        <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.25 }}>
+          <span style={{ fontSize: 14.5, fontWeight: 700, color: 'var(--fg)', letterSpacing: '-0.01em' }}>
+            Ta Quang Chien
+          </span>
+          <span style={{
+            fontFamily: "'JetBrains Mono',monospace", fontSize: 11,
+            color: 'var(--accent)', letterSpacing: '0.02em'
+          }}>
+            Wangchinn.t()
+          </span>
+        </span>
+      </a>
       <div style={{ display: 'flex', alignItems: 'center', gap: 20, fontSize: 14 }}>
+        <div className="nav-links" style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
         <a href="#about" style={{ color: 'var(--muted)', paddingBottom: 4, borderBottom: '2px solid transparent', transition: 'color 0.2s, border-color 0.25s' }}
           onMouseEnter={e => { e.target.style.color = 'var(--section-about)'; e.target.style.borderColor = 'var(--section-about)'; }}
           onMouseLeave={e => { e.target.style.color = ''; e.target.style.borderColor = 'transparent'; }}>
@@ -38,6 +50,7 @@ export default function Navbar({ funMode, onToggleFun }) {
           onMouseLeave={e => { e.target.style.color = ''; e.target.style.borderColor = 'transparent'; }}>
           {t.navContact}
         </a>
+        </div>
         <button onClick={toggleLang} style={{
           fontFamily: "'JetBrains Mono',monospace", fontSize: 12, color: 'var(--fg)',
           background: 'transparent', border: '1px solid var(--border)', borderRadius: 6,

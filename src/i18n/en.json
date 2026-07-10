@@ -32,6 +32,8 @@
   "formCv": "↓ My CV",
   "formNote": "Opens your email app, addressed to tqchien@ictu.edu.vn.",
   "footer": "© 2026 Ta Quang Chien",
+  "footerTagline": "AI researcher focused on computer vision — turning research ideas into real-time products.",
+  "footerBuilt": "Built with React + Vite",
   "skillGroupLabels": ["Languages", "AI & Frameworks", "Tools & Platforms"],
   "projects": [
     {

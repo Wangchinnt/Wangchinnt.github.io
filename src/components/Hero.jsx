@@ -5,9 +5,8 @@ export default function Hero() {
   const { t } = useI18n();
 
   return (
-    <section id="hero" style={{
-      padding: '24px 0 32px', marginBottom: 20, minHeight: '100vh', animation: 'fadeUp 0.6s ease both',
-      display: 'grid', gridTemplateColumns: '1fr 200px', gap: 40, alignItems: 'center'
+    <section id="hero" className="hero-grid" style={{
+      padding: '56px 0 64px', marginBottom: 8, animation: 'fadeUp 0.6s ease both',
     }}>
       <div>
         <div style={{
@@ -16,8 +15,8 @@ export default function Hero() {
         }}>
           {t.heroGreeting}
         </div>
-        <h1 style={{
-          fontSize: 60, lineHeight: 1.05, fontWeight: 800, margin: '0 0 20px',
+        <h1 className="hero-title" style={{
+          lineHeight: 1.05, fontWeight: 800, margin: '0 0 20px',
           letterSpacing: '-0.02em', backgroundSize: '200% 200%',
           background: 'var(--hero-gradient)',
           WebkitBackgroundClip: 'text', backgroundClip: 'text',
@@ -65,9 +64,9 @@ export default function Hero() {
           </a>
         </div>
       </div>
-      <div style={{
+      <div className="hero-avatar" style={{
         width: 200, height: 200, borderRadius: 16, overflow: 'hidden',
-        border: '2px solid var(--border)', justifySelf: 'end',
+        border: '2px solid var(--border)',
         transition: 'transform 0.3s ease, box-shadow 0.3s ease',
       }}
         onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.03)'; e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.2)'; }}

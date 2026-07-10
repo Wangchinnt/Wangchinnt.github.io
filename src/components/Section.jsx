@@ -9,7 +9,7 @@ export default function Section({ id, badge, badgeColor, children, style }) {
       border: '1px solid var(--border)',
       borderRadius: 14,
       padding: 32,
-      marginBottom: 44,
+      marginBottom: 28,
       opacity: inView ? 1 : 0,
       transform: inView ? 'translateY(0)' : 'translateY(20px)',
       transition: 'opacity 0.5s ease, transform 0.5s ease',

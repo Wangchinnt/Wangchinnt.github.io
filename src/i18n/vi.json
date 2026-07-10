@@ -32,6 +32,8 @@
   "formCv": "↓ CV của tôi",
   "formNote": "Mở ứng dụng email của bạn, gửi tới tqchien@ictu.edu.vn.",
   "footer": "© 2026 Tạ Quang Chiến",
+  "footerTagline": "Nghiên cứu AI về thị giác máy tính — biến ý tưởng nghiên cứu thành sản phẩm thời gian thực.",
+  "footerBuilt": "Xây dựng với React + Vite",
   "skillGroupLabels": ["Ngôn ngữ lập trình", "AI & Framework", "Công cụ & Nền tảng"],
   "projects": [
     {

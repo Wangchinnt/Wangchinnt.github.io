@@ -32,7 +32,7 @@ export default function App() {
     <HelmetProvider>
       <ThemeProvider>
         <I18nProvider>
-          <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 32px 120px', minHeight: '100vh' }}>
+          <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 32px 48px', minHeight: '100vh' }}>
             <Navbar funMode={funMode} onToggleFun={toggleFun} />
             <Hero />
             <About />
@@ -41,8 +41,8 @@ export default function App() {
             <Experience />
             <Honors />
             <Contact />
-            <Footer />
           </div>
+          <Footer />
           <FunEffects enabled={funMode} />
           <Baymax enabled={funMode} />
         </I18nProvider>

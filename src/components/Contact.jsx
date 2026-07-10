@@ -32,7 +32,7 @@ export default function Contact() {
       <p style={{ fontSize: 16, color: 'var(--muted)', margin: '0 0 28px', maxWidth: 480 }}>
         {t.contactBio}
       </p>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40, alignItems: 'start' }}>
+      <div className="contact-grid">
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14, maxWidth: 420 }}>
           <input
             type="text" name="from_name" placeholder={t.formName} value={form.name}
