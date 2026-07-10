@@ -49,7 +49,7 @@ Both managed by `src/components/FunEffects.jsx` via DOM API (no state overhead).
 
 ## Baymax companion
 
-`src/components/Baymax.jsx` — fixed bottom-left SVG buddy. Uses `IntersectionObserver` to detect active section and shows a speech bubble with contextual comment (EN/VI via i18n). Idle bounce animation. Toggled together with Fun mode.
+`src/components/Baymax.jsx` — fixed bottom-left SVG buddy (red). Uses `IntersectionObserver` to detect active section and shows a speech bubble with contextual comment (EN/VI via i18n). Idle bounce animation. 400ms debounce prevents flicker. Toggled together with Fun mode.
 
 ## Animations
 

@@ -3,14 +3,15 @@ import { useI18n } from '../context/I18nContext';
 
 const SECTION_IDS = ['hero', 'about', 'skills', 'work', 'experience', 'honors', 'contact'];
 
-export default function Baymax({ enabled, onSectionChange }) {
+export default function Baymax({ enabled }) {
   const { t } = useI18n();
   const [activeSection, setActiveSection] = useState('hero');
   const [showBubble, setShowBubble] = useState(true);
-  const prevSection = useRef('hero');
+  const debounceRef = useRef(null);
+  const lastRef = useRef('hero');
 
   useEffect(() => {
-    if (!enabled) { setActiveSection('hero'); return; }
+    if (!enabled) return;
     const sections = SECTION_IDS.map(id => document.getElementById(id)).filter(Boolean);
     const observer = new IntersectionObserver(
       (entries) => {
@@ -22,32 +23,28 @@ export default function Baymax({ enabled, onSectionChange }) {
             best = entry.target.id;
           }
         }
-        if (best && best !== prevSection.current) {
-          prevSection.current = best;
-          setActiveSection(best);
-          setShowBubble(false);
-          requestAnimationFrame(() => setShowBubble(true));
-          if (onSectionChange) onSectionChange(best);
+        if (best && best !== lastRef.current) {
+          lastRef.current = best;
+          if (debounceRef.current) clearTimeout(debounceRef.current);
+          debounceRef.current = setTimeout(() => {
+            setActiveSection(best);
+            setShowBubble(false);
+            requestAnimationFrame(() => setShowBubble(true));
+          }, 400);
         }
       },
-      { threshold: [0, 0.15, 0.3, 0.5, 0.7, 1] }
+      { threshold: [0.25, 0.5] }
     );
     sections.forEach(s => observer.observe(s));
-    return () => observer.disconnect();
-  }, [enabled, onSectionChange]);
+    return () => {
+      observer.disconnect();
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+    };
+  }, [enabled]);
 
   if (!enabled) return null;
 
-  const sectionKey = activeSection === 'hero' ? 'hero'
-    : activeSection === 'about' ? 'about'
-    : activeSection === 'skills' ? 'skills'
-    : activeSection === 'work' ? 'work'
-    : activeSection === 'experience' ? 'experience'
-    : activeSection === 'honors' ? 'honors'
-    : activeSection === 'contact' ? 'contact'
-    : 'hero';
-
-  const comment = t.baymax?.[sectionKey] || '';
+  const comment = t.baymax?.[activeSection] || '';
 
   return (
     <div style={{
@@ -78,15 +75,22 @@ export default function Baymax({ enabled, onSectionChange }) {
         animation: 'baymaxBounce 2.5s ease-in-out infinite',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}>
-        <svg width="48" height="56" viewBox="0 0 48 56" fill="none" style={{ display: 'block', filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.2))' }}>
-          <ellipse cx="24" cy="38" rx="20" ry="17" fill="var(--accent-contrast)" stroke="var(--border)" strokeWidth="1.5" />
-          <circle cx="24" cy="18" r="12" fill="var(--accent-contrast)" stroke="var(--border)" strokeWidth="1.5" />
-          <circle cx="20" cy="16" r="1.5" fill="var(--fg)" />
-          <circle cx="28" cy="16" r="1.5" fill="var(--fg)" />
-          <line x1="13" y1="34" x2="5" y2="26" stroke="var(--accent-contrast)" strokeWidth="5" strokeLinecap="round" />
-          <line x1="35" y1="34" x2="43" y2="26" stroke="var(--accent-contrast)" strokeWidth="5" strokeLinecap="round" />
-          <path d="M20 44 Q24 48 28 44" stroke="var(--accent)" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-          <circle cx="24" cy="46" r="4" fill="var(--accent)" opacity="0.5" />
+        <svg width="56" height="68" viewBox="0 0 100 120" style={{ display: 'block', filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.25))' }}>
+          <ellipse cx="32" cy="112" rx="16" ry="7" fill="#991b1b" />
+          <ellipse cx="68" cy="112" rx="16" ry="7" fill="#991b1b" />
+          <path d="M18 62 Q3 64 6 78 Q7 84 13 82" stroke="#dc2626" strokeWidth="9" strokeLinecap="round" fill="none" />
+          <path d="M82 62 Q97 64 94 78 Q93 84 87 82" stroke="#dc2626" strokeWidth="9" strokeLinecap="round" fill="none" />
+          <ellipse cx="50" cy="70" rx="32" ry="38" fill="#dc2626" stroke="#b91c1c" strokeWidth="1.5" />
+          <ellipse cx="44" cy="62" rx="18" ry="24" fill="#ef4444" opacity="0.25" />
+          <ellipse cx="50" cy="28" rx="24" ry="26" fill="#dc2626" stroke="#b91c1c" strokeWidth="1.5" />
+          <ellipse cx="44" cy="22" rx="14" ry="16" fill="#ef4444" opacity="0.2" />
+          <path d="M36 50 Q50 57 64 50" stroke="#b91c1c" strokeWidth="1.5" fill="none" />
+          <ellipse cx="44" cy="27" rx="4.5" ry="5" fill="#fff" />
+          <ellipse cx="56" cy="27" rx="4.5" ry="5" fill="#fff" />
+          <circle cx="44" cy="27" r="2.5" fill="#1a1a1a" />
+          <circle cx="56" cy="27" r="2.5" fill="#1a1a1a" />
+          <rect x="46" y="60" width="8" height="20" rx="3" fill="#fff" />
+          <rect x="40" y="66" width="20" height="8" rx="3" fill="#fff" />
         </svg>
       </div>
     </div>
