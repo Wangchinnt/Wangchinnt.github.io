@@ -79,12 +79,14 @@ footer a:hover {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1fr 200px;
-  gap: 40px;
+  grid-template-columns: 1fr 280px;
+  gap: 48px;
   align-items: center;
 }
 
 .hero-avatar {
+  width: 280px;
+  height: 280px;
   justify-self: end;
 }
 
@@ -114,8 +116,8 @@ footer a:hover {
   .hero-avatar {
     justify-self: start;
     order: -1;
-    width: 140px !important;
-    height: 140px !important;
+    width: 160px;
+    height: 160px;
   }
 
   .contact-grid {

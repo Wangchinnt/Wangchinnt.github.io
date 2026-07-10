@@ -65,7 +65,7 @@ export default function Hero() {
         </div>
       </div>
       <div className="hero-avatar" style={{
-        width: 200, height: 200, borderRadius: 16, overflow: 'hidden',
+        borderRadius: 18, overflow: 'hidden',
         border: '2px solid var(--border)',
         transition: 'transform 0.3s ease, box-shadow 0.3s ease',
       }}
