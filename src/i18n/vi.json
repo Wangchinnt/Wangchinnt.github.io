@@ -36,6 +36,7 @@
   "footer": "© 2026 Ta Quang Chien",
   "footerTagline": "Nghiên cứu viên AI tập trung vào thị giác máy tính — biến ý tưởng nghiên cứu thành sản phẩm thời gian thực.",
   "footerBuilt": "Xây dựng với React + Vite",
+  "profileViews": "lượt xem",
   "skillGroupLabels": ["Ngôn ngữ lập trình", "AI & Framework", "Công cụ & Nền tảng"],
   "projects": [
     {

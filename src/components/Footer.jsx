@@ -1,5 +1,6 @@
 import { useI18n } from '../context/I18nContext';
 import Logo from './Logo';
+import ProfileViews from './ProfileViews';
 
 const navItems = [
   { href: '#about', key: 'navAbout' },
@@ -53,6 +54,7 @@ export default function Footer() {
           fontFamily: "'JetBrains Mono',monospace", fontSize: 12, color: 'var(--muted)'
         }}>
           <span>{t.footer}</span>
+          <ProfileViews />
           <span>{t.footerBuilt}</span>
         </div>
       </div>

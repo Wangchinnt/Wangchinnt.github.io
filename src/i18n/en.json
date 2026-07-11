@@ -36,6 +36,7 @@
   "footer": "© 2026 Ta Quang Chien",
   "footerTagline": "AI researcher focused on computer vision — turning research ideas into real-time products.",
   "footerBuilt": "Built with React + Vite",
+  "profileViews": "views",
   "skillGroupLabels": ["Languages", "AI & Frameworks", "Tools & Platforms"],
   "projects": [
     {
