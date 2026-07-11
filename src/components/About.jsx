@@ -23,24 +23,22 @@ export default function About() {
           {t.languagesLabel}
         </div>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-          <span style={{
+          <span className="hover-chip" style={{
             fontFamily: "'JetBrains Mono',monospace", fontSize: 12.5,
             color: 'var(--muted-strong)', background: 'var(--chip-bg)',
             border: '1px solid var(--border)', padding: '6px 10px', borderRadius: 5,
             transition: 'transform 0.2s ease, border-color 0.2s ease',
-          }}
-            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.borderColor = 'var(--section-about)'; }}
-            onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.borderColor = ''; }}>
+            '--chip-hover': 'var(--section-about)',
+          }}>
             🇻🇳 {t.langVi}
           </span>
-          <span style={{
+          <span className="hover-chip" style={{
             fontFamily: "'JetBrains Mono',monospace", fontSize: 12.5,
             color: 'var(--muted-strong)', background: 'var(--chip-bg)',
             border: '1px solid var(--border)', padding: '6px 10px', borderRadius: 5,
             transition: 'transform 0.2s ease, border-color 0.2s ease',
-          }}
-            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.borderColor = 'var(--section-about)'; }}
-            onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.borderColor = ''; }}>
+            '--chip-hover': 'var(--section-about)',
+          }}>
             🇬🇧 {t.langEn}
           </span>
         </div>

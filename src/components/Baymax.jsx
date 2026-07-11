@@ -23,7 +23,7 @@ export default function Baymax({ enabled }) {
 
   useEffect(() => {
     if (!enabled) return;
-    setDisplayText(t.baymax?.hero || '');
+    setDisplayText(t.baymax?.[I18N_KEY[lastRef.current]] || '');
     const sections = SECTION_IDS.map(id => document.getElementById(id)).filter(Boolean);
     const observer = new IntersectionObserver(
       (entries) => {
@@ -56,7 +56,7 @@ export default function Baymax({ enabled }) {
       if (debounceRef.current) clearTimeout(debounceRef.current);
       if (fadeRef.current) clearTimeout(fadeRef.current);
     };
-  }, [enabled]);
+  }, [enabled, t]);
 
   if (!enabled) return null;
 
@@ -66,9 +66,9 @@ export default function Baymax({ enabled }) {
       zIndex: 20, pointerEvents: 'none',
     }}>
       <div style={{
-        background: 'var(--card-bg)', backdropFilter: 'blur(12px)',
+        background: 'var(--nav-bg)', backdropFilter: 'blur(12px)',
         border: '1px solid var(--border)', borderRadius: 14,
-        padding: '12px 20px', width: 280,
+        padding: '12px 20px', width: 240,
         fontSize: 13.5, lineHeight: 1.5, color: 'var(--fg)',
         textAlign: 'left', position: 'absolute', bottom: 'calc(100% + 10px)', right: 0,
         transition: 'opacity 0.2s ease, transform 0.2s ease',
@@ -76,8 +76,8 @@ export default function Baymax({ enabled }) {
         transform: transitioning ? 'translateY(4px)' : 'translateY(0)',
       }}>
         <div style={{
-          position: 'absolute', bottom: -6, left: '50%', marginLeft: -6,
-          width: 12, height: 12, background: 'var(--card-bg)',
+          position: 'absolute', bottom: -6, right: 22,
+          width: 12, height: 12, background: 'var(--nav-bg)',
           borderRight: '1px solid var(--border)',
           borderBottom: '1px solid var(--border)',
           transform: 'rotate(45deg)',

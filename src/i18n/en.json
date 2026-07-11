@@ -1,6 +1,6 @@
 {
   "navAbout": "About",
-  "navWork": "Work",
+  "navWork": "Projects",
   "navExperience": "Experience",
   "navContact": "Contact",
   "heroGreeting": "Hi, I'm",
@@ -8,7 +8,6 @@
   "heroBio": "Leveraging a strong engineering background to explore Computer Vision, Deep Learning and Machine Learning — with a focus on lightweight, real-time detection systems.",
   "heroViewProjects": "View projects →",
   "heroGetInTouch": "Get in touch",
-  "heroDownloadCV": "↓ Download CV",
   "aboutBadge": "01 / About",
   "aboutBio": "Computer Science graduate from VNU University of Engineering and Technology, now working as a Junior Lecturer while building computer-vision systems on the side. I like turning research ideas into things that run in real time.",
   "degree": "B.Sc. Computer Science",
@@ -30,7 +29,10 @@
   "formMessage": "Message",
   "formSend": "Send email →",
   "formCv": "↓ My CV",
-  "formNote": "Opens your email app, addressed to tqchien@ictu.edu.vn.",
+  "formSending": "⏳ Sending…",
+  "formSent": "✓ Message sent!",
+  "formError": "✗ Failed to send — please email me directly at tqchien@ictu.edu.vn.",
+  "formNote": "Goes straight to my inbox — tqchien@ictu.edu.vn.",
   "footer": "© 2026 Ta Quang Chien",
   "footerTagline": "AI researcher focused on computer vision — turning research ideas into real-time products.",
   "footerBuilt": "Built with React + Vite",
@@ -83,7 +85,7 @@
       "role": "Prompt Engineer Intern",
       "company": "Cennos Asia LLC (Generative AI Focus)",
       "points": [
-        "Mastered Generative AI tools (Presti.ai) to optimize product-visualization workflows.",
+        "Applied Generative AI tools (Presti.ai) to optimize product-visualization workflows.",
         "Collaborated with Marketing to translate business requirements into technical prompts.",
         "Contributed to an automated pipeline for AI content generation."
       ]
@@ -98,7 +100,7 @@
     "about": "CS grad — building the future. Love it!",
     "skills": "Python, YOLO, Docker... bro's got range!",
     "projects": "These projects? Absolute fire. 🔥 Click around!",
-    "experience": "Lecturing by day, building CV by night. Respect.",
+    "experience": "Lecturing by day, building vision systems by night. Respect.",
     "honors": "Harvard finalist? That's huge! 🏆",
     "contact": "Say hi! I don't bite. (Much 😄)"
   }

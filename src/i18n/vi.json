@@ -4,11 +4,10 @@
   "navExperience": "Kinh nghiệm",
   "navContact": "Liên hệ",
   "heroGreeting": "Xin chào, mình là",
-  "heroRole": "Nghiên cứu AI — Thị giác máy tính & Hệ thống thời gian thực",
+  "heroRole": "Nghiên cứu viên AI — Thị giác máy tính & Hệ thống thời gian thực",
   "heroBio": "Tận dụng nền tảng kỹ thuật vững chắc để khám phá Thị giác máy tính, Deep Learning và Machine Learning — tập trung vào các hệ thống nhận diện thời gian thực, nhẹ và hiệu quả.",
   "heroViewProjects": "Xem dự án →",
   "heroGetInTouch": "Liên hệ",
-  "heroDownloadCV": "↓ Tải CV",
   "aboutBadge": "01 / Giới thiệu",
   "aboutBio": "Cử nhân Khoa học Máy tính từ Trường Đại học Công nghệ - ĐHQGHN, hiện là Giảng viên tập sự và song song xây dựng các hệ thống thị giác máy tính. Thích biến ý tưởng nghiên cứu thành sản phẩm chạy được trong thời gian thực.",
   "degree": "Cử nhân Khoa học Máy tính",
@@ -23,16 +22,19 @@
   "experienceBadge": "04 / Kinh nghiệm",
   "honorsBadge": "05 / Giải thưởng",
   "contactBadge": "06 / Liên hệ",
-  "contactHeading": "Cùng xây dựng điều gì đó.",
+  "contactHeading": "Cùng làm điều gì đó thú vị nhé.",
   "contactBio": "Sẵn sàng cho cơ hội học Thạc sĩ và hợp tác nghiên cứu trong lĩnh vực Thị giác máy tính & ML — liên hệ với mình bất cứ lúc nào.",
   "formName": "Tên của bạn",
   "formEmail": "Email của bạn",
   "formMessage": "Lời nhắn",
   "formSend": "Gửi email →",
   "formCv": "↓ CV của tôi",
-  "formNote": "Mở ứng dụng email của bạn, gửi tới tqchien@ictu.edu.vn.",
-  "footer": "© 2026 Tạ Quang Chiến",
-  "footerTagline": "Nghiên cứu AI về thị giác máy tính — biến ý tưởng nghiên cứu thành sản phẩm thời gian thực.",
+  "formSending": "⏳ Đang gửi…",
+  "formSent": "✓ Đã gửi tin nhắn!",
+  "formError": "✗ Gửi không thành công — hãy email trực tiếp cho mình qua tqchien@ictu.edu.vn.",
+  "formNote": "Tin nhắn được gửi thẳng tới hộp thư của mình — tqchien@ictu.edu.vn.",
+  "footer": "© 2026 Ta Quang Chien",
+  "footerTagline": "Nghiên cứu viên AI tập trung vào thị giác máy tính — biến ý tưởng nghiên cứu thành sản phẩm thời gian thực.",
   "footerBuilt": "Xây dựng với React + Vite",
   "skillGroupLabels": ["Ngôn ngữ lập trình", "AI & Framework", "Công cụ & Nền tảng"],
   "projects": [
@@ -43,7 +45,7 @@
       "points": [
         "Theo dõi sức khỏe không tiếp xúc bằng rPPG (remote photoplethysmography).",
         "Trích xuất chỉ số sinh tồn từ video: nhịp tim, ước lượng huyết áp, phát hiện căng thẳng thời gian thực.",
-        "Top 50 toàn quốc tại Hackathon Harvard Health Systems Innovation Lab lần thứ 7 (Vietnam Hub)."
+        "Top 50 toàn quốc tại Hackathon lần thứ 7 của Harvard Health Systems Innovation Lab (Vietnam Hub)."
       ]
     },
     {
@@ -83,15 +85,15 @@
       "role": "Thực tập sinh Prompt Engineer",
       "company": "Cennos Asia LLC (Generative AI)",
       "points": [
-        "Thành thạo công cụ Generative AI (Presti.ai) để tối ưu quy trình dựng hình sản phẩm.",
+        "Ứng dụng công cụ Generative AI (Presti.ai) để tối ưu quy trình dựng hình sản phẩm.",
         "Phối hợp với đội Marketing để chuyển yêu cầu nghiệp vụ thành prompt kỹ thuật.",
         "Đóng góp vào pipeline tự động hóa tạo nội dung bằng AI."
       ]
     }
   ],
   "honors": [
-    { "year": "T4/2026", "title": "Top 50 Chung kết, Hackathon Harvard Health Systems Innovation Lab lần thứ 7", "org": "Vietnam Hub — đồng tổ chức bởi Harvard T.H. Chan School of Public Health, ĐH Y Hà Nội & ĐH Phenikaa" },
-    { "year": "2020", "title": "Giải Nhì Cuộc thi Khoa học Kỹ thuật Quốc gia", "org": "Bộ Giáo dục và Đào tạo" }
+    { "year": "Tháng 4/2026", "title": "Top 50 Chung kết Hackathon lần thứ 7 của Harvard Health Systems Innovation Lab", "org": "Vietnam Hub — đồng tổ chức bởi Harvard T.H. Chan School of Public Health, ĐH Y Hà Nội & ĐH Phenikaa" },
+    { "year": "2020", "title": "Giải Nhì Cuộc thi Khoa học, Kỹ thuật cấp Quốc gia", "org": "Bộ Giáo dục và Đào tạo" }
   ],
   "baymax": {
     "hero": "Chào bạn! Mình là Baymax, hướng dẫn viên của bạn 🤖",

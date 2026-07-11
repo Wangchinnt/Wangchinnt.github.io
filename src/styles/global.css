@@ -3,7 +3,7 @@
   --nav-bg: rgba(13,13,15,0.85);
   --fg: #f2f2f0;
   --muted-strong: rgba(242,242,240,0.8);
-  --muted: rgba(242,242,240,0.58);
+  --muted: rgba(242,242,240,0.65);
   --border: rgba(242,242,240,0.12);
   --border-soft: rgba(242,242,240,0.08);
   --card-bg: rgba(242,242,240,0.05);
@@ -12,6 +12,7 @@
   --accent-chip: rgba(110,231,200,0.12);
   --accent-contrast: #0d0d0f;
   --hero-gradient: linear-gradient(90deg, #6ee7c8, #8fb8ff 60%, #f28fd0);
+  --accent-glow: rgba(110,231,200,0.3);
   --section-about: #8fb8ff;
   --section-skills: #f6b26b;
   --section-work: #f28fd0;
@@ -25,7 +26,7 @@
   --nav-bg: rgba(250,249,246,0.85);
   --fg: #1a1a1a;
   --muted-strong: rgba(26,26,26,0.78);
-  --muted: rgba(26,26,26,0.56);
+  --muted: rgba(26,26,26,0.62);
   --border: rgba(26,26,26,0.12);
   --border-soft: rgba(26,26,26,0.08);
   --card-bg: rgba(26,26,26,0.04);
@@ -34,6 +35,7 @@
   --accent-chip: rgba(13,148,136,0.1);
   --accent-contrast: #faf9f6;
   --hero-gradient: linear-gradient(90deg, #0d9488, #3b6fd6 60%, #b23f8f);
+  --accent-glow: rgba(13,148,136,0.25);
   --section-about: #3b6fd6;
   --section-skills: #c2670f;
   --section-work: #b23f8f;
@@ -120,6 +122,86 @@ footer a:hover {
   padding: 7px 12px;
 }
 
+.nav-btn:active {
+  transform: scale(0.94);
+}
+
+.nav-link {
+  color: var(--muted);
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.25s;
+}
+
+.nav-burger {
+  display: none;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+.field:focus {
+  border-color: var(--accent) !important;
+}
+
+/* Hover effects only on devices with a real pointer — avoids "stuck hover" after tapping on touch screens */
+@media (hover: hover) and (pointer: fine) {
+  .btn-accent:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px var(--accent-glow);
+  }
+
+  .btn-outline:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent) !important;
+  }
+
+  .nav-btn:hover {
+    border-color: var(--accent) !important;
+  }
+
+  .nav-link:hover {
+    color: var(--link-color);
+    border-bottom-color: var(--link-color);
+  }
+
+  .hover-chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--chip-hover) !important;
+  }
+
+  .proj-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  }
+
+  .icon-badge:hover {
+    transform: scale(1.15);
+  }
+
+  .hover-fg:hover {
+    color: var(--fg) !important;
+  }
+
+  .hover-accent:hover {
+    color: var(--accent) !important;
+  }
+
+  .hover-link:hover {
+    color: var(--hover-color) !important;
+  }
+
+  .hover-dim:hover {
+    opacity: 0.7;
+  }
+
+  .hero-avatar:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+}
+
 .footer-inner {
   padding: 40px 32px 28px;
 }
@@ -151,6 +233,46 @@ footer a:hover {
 @media (max-width: 720px) {
   .nav-links {
     display: none !important;
+  }
+
+  /* full-bleed sticky nav so content doesn't peek through the container gutters */
+  .site-nav {
+    margin: 0 -20px;
+    padding: 12px 20px !important;
+  }
+
+  .nav-burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-menu {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    /* solid background: child backdrop-filter is unreliable under the nav's own backdrop-filter */
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    padding: 6px 20px 12px;
+  }
+
+  .mobile-menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 2px;
+    font-size: 15px;
+    color: var(--fg);
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .mobile-menu a:last-child {
+    border-bottom: none;
   }
 
   .hero-grid {
@@ -211,16 +333,29 @@ footer a:hover {
   }
 
   .nav-btn {
-    font-size: 11px;
-    padding: 6px 9px;
+    font-size: 11.5px;
+    padding: 9px 11px;
   }
 
   .footer-inner {
     padding: 32px 20px 22px;
   }
+}
 
+/* Baymax's speech bubble overlaps the 900px content column on narrow screens */
+@media (max-width: 1199px) {
   .baymax-widget {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

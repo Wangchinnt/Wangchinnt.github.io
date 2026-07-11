@@ -13,13 +13,11 @@ export default function Honors() {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         {honors.map((honor, i) => (
           <div key={i} className="honor-row">
-            <span style={{
+            <span className="icon-badge" style={{
               width: 34, height: 34, borderRadius: 9, background: 'var(--chip-bg)',
               display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16,
               transition: 'transform 0.2s ease',
-            }}
-              onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.15)'}
-              onMouseLeave={e => e.currentTarget.style.transform = ''}>
+            }}>
               {honor.icon}
             </span>
             <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 13, color: 'var(--muted)', paddingTop: 8 }}>

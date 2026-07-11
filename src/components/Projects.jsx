@@ -29,19 +29,15 @@ export default function Projects() {
             borderRadius: 10, background: 'var(--card-bg)',
             transition: 'box-shadow 0.25s ease, transform 0.25s ease',
             cursor: 'default',
-          }}
-            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.12)'; }}
-            onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = ''; }}>
+          }}>
             <div className="proj-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 20, marginBottom: 6 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <span style={{
+                <span className="icon-badge" style={{
                   width: 34, height: 34, borderRadius: 9, background: proj.color,
                   color: 'var(--accent-contrast)', display: 'flex', alignItems: 'center',
                   justifyContent: 'center', fontSize: 16, flexShrink: 0,
                   transition: 'transform 0.2s ease',
-                }}
-                  onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.15)'}
-                  onMouseLeave={e => e.currentTarget.style.transform = ''}>
+                }}>
                   {proj.icon}
                 </span>
                 <div style={{ fontSize: 19, fontWeight: 700 }}>{proj.name}</div>
@@ -70,16 +66,14 @@ export default function Projects() {
                 ))}
               </div>
               <div style={{ display: 'flex', gap: 14, fontFamily: "'JetBrains Mono',monospace", fontSize: 12.5 }}>
-                <a href={proj.githubUrl} style={{ color: 'var(--fg)', transition: 'color 0.2s ease' }}
-                  onMouseEnter={e => e.currentTarget.style.color = proj.color}
-                  onMouseLeave={e => e.currentTarget.style.color = ''}>
+                <a href={proj.githubUrl} className="hover-link" style={{ color: 'var(--fg)', transition: 'color 0.2s ease', '--hover-color': proj.color }}>
                   ⌥ {t.code}
                 </a>
-                <a href={proj.demoUrl} style={{ color: proj.color, transition: 'opacity 0.2s ease' }}
-                  onMouseEnter={e => e.currentTarget.style.opacity = '0.7'}
-                  onMouseLeave={e => e.currentTarget.style.opacity = ''}>
-                  ↗ {t.demo}
-                </a>
+                {proj.demoUrl && proj.demoUrl !== '#' && (
+                  <a href={proj.demoUrl} target="_blank" rel="noreferrer" className="hover-dim" style={{ color: proj.color, transition: 'opacity 0.2s ease' }}>
+                    ↗ {t.demo}
+                  </a>
+                )}
               </div>
             </div>
           </div>

@@ -35,75 +35,63 @@ export default function Contact() {
       <div className="contact-grid">
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14, maxWidth: 420 }}>
           <input
-            type="text" name="from_name" placeholder={t.formName} value={form.name}
+            type="text" name="from_name" placeholder={t.formName} aria-label={t.formName} value={form.name}
             onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-            required
+            required className="field"
             style={{
               fontFamily: "'Inter',sans-serif", fontSize: 14.5, color: 'var(--fg)',
               background: 'var(--card-bg)', border: '1px solid var(--border)',
               borderRadius: 6, padding: '12px 14px', outline: 'none',
               transition: 'border-color 0.2s ease',
             }}
-            onFocus={e => e.currentTarget.style.borderColor = 'var(--accent)'}
-            onBlur={e => e.currentTarget.style.borderColor = ''}
           />
           <input
-            type="email" name="reply_to" placeholder={t.formEmail} value={form.email}
+            type="email" name="reply_to" placeholder={t.formEmail} aria-label={t.formEmail} value={form.email}
             onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
-            required
+            required className="field"
             style={{
               fontFamily: "'Inter',sans-serif", fontSize: 14.5, color: 'var(--fg)',
               background: 'var(--card-bg)', border: '1px solid var(--border)',
               borderRadius: 6, padding: '12px 14px', outline: 'none',
               transition: 'border-color 0.2s ease',
             }}
-            onFocus={e => e.currentTarget.style.borderColor = 'var(--accent)'}
-            onBlur={e => e.currentTarget.style.borderColor = ''}
           />
           <textarea
-            name="message" placeholder={t.formMessage} value={form.message}
+            name="message" placeholder={t.formMessage} aria-label={t.formMessage} value={form.message}
             onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
-            required rows={4}
+            required rows={4} className="field"
             style={{
               fontFamily: "'Inter',sans-serif", fontSize: 14.5, color: 'var(--fg)',
               background: 'var(--card-bg)', border: '1px solid var(--border)',
               borderRadius: 6, padding: '12px 14px', outline: 'none', resize: 'vertical',
               transition: 'border-color 0.2s ease',
             }}
-            onFocus={e => e.currentTarget.style.borderColor = 'var(--accent)'}
-            onBlur={e => e.currentTarget.style.borderColor = ''}
           />
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
-            <button type="submit" disabled={status === 'sending'} style={{
+            <button type="submit" disabled={status === 'sending'} className="btn-accent" style={{
               fontFamily: "'Inter',sans-serif", fontWeight: 600, fontSize: 14,
               color: 'var(--accent-contrast)', background: status === 'sending' ? 'var(--muted)' : 'var(--accent)',
               border: 'none', borderRadius: 6, padding: '12px 22px', cursor: status === 'sending' ? 'not-allowed' : 'pointer',
               transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-            }}
-              onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(110,231,200,0.3)'; }}
-              onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = ''; }}>
+            }}>
               {t.formSend}
             </button>
-            <a href="./TaQuangChien_CV.pdf" download style={{
+            <a href="./TaQuangChien_CV.pdf" download className="btn-outline" style={{
               fontFamily: "'Inter',sans-serif", fontWeight: 600, fontSize: 14,
               color: 'var(--fg)', border: '1px solid var(--border)',
               padding: '12px 22px', borderRadius: 6,
               transition: 'transform 0.2s ease, border-color 0.2s ease',
-            }}
-              onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.borderColor = 'var(--accent)'; }}
-              onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.borderColor = ''; }}>
+            }}>
               {t.formCv}
             </a>
           </div>
-          {status === 'sending' && <div style={{ fontSize: 13, color: 'var(--muted-strong)' }}>⏳ Sending…</div>}
-          {status === 'sent' && <div style={{ fontSize: 13, color: 'var(--accent)' }}>✓ Message sent!</div>}
-          {status === 'error' && <div style={{ fontSize: 13, color: '#f28fd0' }}>✗ Failed — try email directly below.</div>}
+          {status === 'sending' && <div style={{ fontSize: 13, color: 'var(--muted-strong)' }}>{t.formSending}</div>}
+          {status === 'sent' && <div style={{ fontSize: 13, color: 'var(--accent)' }}>{t.formSent}</div>}
+          {status === 'error' && <div style={{ fontSize: 13, color: 'var(--section-work)' }}>{t.formError}</div>}
           <div style={{ fontSize: 12.5, color: 'var(--muted)' }}>{t.formNote}</div>
         </form>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12, fontFamily: "'JetBrains Mono',monospace", fontSize: 14.5 }}>
-          <a href="mailto:tqchien@ictu.edu.vn" style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--fg)', transition: 'color 0.2s ease' }}
-            onMouseEnter={e => e.currentTarget.style.color = 'var(--section-contact)'}
-            onMouseLeave={e => e.currentTarget.style.color = ''}>
+          <a href="mailto:tqchien@ictu.edu.vn" className="hover-link" style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--fg)', transition: 'color 0.2s ease', '--hover-color': 'var(--section-contact)' }}>
             <span style={{
               width: 36, height: 36, borderRadius: 9, background: 'var(--chip-bg)',
               border: '1px solid var(--border)', display: 'flex', alignItems: 'center',
@@ -116,8 +104,7 @@ export default function Contact() {
             </span>
             tqchien@ictu.edu.vn
           </a>
-          <a href="https://github.com/Wangchinnt" style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--fg)', transition: 'color 0.2s ease' }}
-            onMouseEnter={e => e.currentTarget.style.color = 'var(--fg)'}>
+          <a href="https://github.com/Wangchinnt" target="_blank" rel="noreferrer" className="hover-link" style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--fg)', transition: 'color 0.2s ease', '--hover-color': 'var(--section-contact)' }}>
             <span style={{
               width: 36, height: 36, borderRadius: 9, background: 'var(--chip-bg)',
               border: '1px solid var(--border)', display: 'flex', alignItems: 'center',
@@ -129,9 +116,7 @@ export default function Contact() {
             </span>
             github/Wangchinnt
           </a>
-          <a href="https://linkedin.com/in/wangchinnt" style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--fg)', transition: 'color 0.2s ease' }}
-            onMouseEnter={e => e.currentTarget.style.color = 'var(--section-contact)'}
-            onMouseLeave={e => e.currentTarget.style.color = ''}>
+          <a href="https://linkedin.com/in/wangchinnt" target="_blank" rel="noreferrer" className="hover-link" style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--fg)', transition: 'color 0.2s ease', '--hover-color': 'var(--section-contact)' }}>
             <span style={{
               width: 36, height: 36, borderRadius: 9, background: '#0A66C2',
               display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0

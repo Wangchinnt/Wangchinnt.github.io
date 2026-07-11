@@ -29,27 +29,19 @@ export default function Footer() {
           </div>
           <nav style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 13.5 }}>
             {navItems.map(item => (
-              <a key={item.href} href={item.href} style={{ color: 'var(--muted)', transition: 'color 0.2s ease' }}
-                onMouseEnter={e => e.currentTarget.style.color = 'var(--fg)'}
-                onMouseLeave={e => e.currentTarget.style.color = ''}>
+              <a key={item.href} href={item.href} className="hover-fg" style={{ color: 'var(--muted)', transition: 'color 0.2s ease' }}>
                 {t[item.key]}
               </a>
             ))}
           </nav>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontFamily: "'JetBrains Mono',monospace", fontSize: 13 }}>
-            <a href="mailto:tqchien@ictu.edu.vn" style={{ color: 'var(--muted)', transition: 'color 0.2s ease' }}
-              onMouseEnter={e => e.currentTarget.style.color = 'var(--accent)'}
-              onMouseLeave={e => e.currentTarget.style.color = ''}>
+            <a href="mailto:tqchien@ictu.edu.vn" className="hover-accent" style={{ color: 'var(--muted)', transition: 'color 0.2s ease' }}>
               ✉ tqchien@ictu.edu.vn
             </a>
-            <a href="https://github.com/Wangchinnt" target="_blank" rel="noreferrer" style={{ color: 'var(--muted)', transition: 'color 0.2s ease' }}
-              onMouseEnter={e => e.currentTarget.style.color = 'var(--accent)'}
-              onMouseLeave={e => e.currentTarget.style.color = ''}>
+            <a href="https://github.com/Wangchinnt" target="_blank" rel="noreferrer" className="hover-accent" style={{ color: 'var(--muted)', transition: 'color 0.2s ease' }}>
               ⌥ github/Wangchinnt
             </a>
-            <a href="https://linkedin.com/in/wangchinnt" target="_blank" rel="noreferrer" style={{ color: 'var(--muted)', transition: 'color 0.2s ease' }}
-              onMouseEnter={e => e.currentTarget.style.color = 'var(--accent)'}
-              onMouseLeave={e => e.currentTarget.style.color = ''}>
+            <a href="https://linkedin.com/in/wangchinnt" target="_blank" rel="noreferrer" className="hover-accent" style={{ color: 'var(--muted)', transition: 'color 0.2s ease' }}>
               in linkedin/wangchinnt
             </a>
           </div>

@@ -39,15 +39,14 @@ export default function Skills() {
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
               {group.items.map((item, ii) => (
-                <span key={ii} style={{
+                <span key={ii} className="hover-chip" style={{
                   fontFamily: "'JetBrains Mono',monospace", fontSize: 12.5,
                   color: item.color, background: 'var(--chip-bg)',
                   border: '1px solid var(--border)', padding: '6px 10px', borderRadius: 5,
-                  transition: 'border-color 0.2s',
+                  transition: 'transform 0.2s ease, border-color 0.2s ease',
                   cursor: 'default',
-                }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = item.color; e.currentTarget.style.transform = 'translateY(-2px)'; }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor = ''; e.currentTarget.style.transform = ''; }}>
+                  '--chip-hover': item.color,
+                }}>
                   {item.label}
                 </span>
               ))}

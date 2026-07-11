@@ -32,35 +32,21 @@ export default function Hero() {
           {t.heroBio}
         </p>
         <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-          <a href="#work" style={{
+          <a href="#work" className="btn-accent" style={{
             display: 'inline-flex', alignItems: 'center', gap: 8,
             background: 'var(--accent)', color: 'var(--accent-contrast)',
             padding: '12px 22px', borderRadius: 6, fontWeight: 600, fontSize: 14,
             transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-          }}
-            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(110,231,200,0.3)'; }}
-            onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = ''; }}>
+          }}>
             {t.heroViewProjects}
           </a>
-          <a href="#contact" style={{
+          <a href="#contact" className="btn-outline" style={{
             display: 'inline-flex', alignItems: 'center', gap: 8,
             border: '1px solid var(--border)', color: 'var(--fg)',
             padding: '12px 22px', borderRadius: 6, fontWeight: 600, fontSize: 14,
             transition: 'transform 0.2s ease, border-color 0.2s ease',
-          }}
-            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.borderColor = 'var(--accent)'; }}
-            onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.borderColor = ''; }}>
+          }}>
             {t.heroGetInTouch}
-          </a>
-          <a href="./TaQuangChien_CV.pdf" download style={{
-            display: 'inline-flex', alignItems: 'center', gap: 8,
-            border: '1px dashed var(--border)', color: 'var(--muted)',
-            padding: '12px 22px', borderRadius: 6, fontWeight: 600, fontSize: 14,
-            transition: 'transform 0.2s ease, border-color 0.2s ease',
-          }}
-            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.borderColor = 'var(--muted-strong)'; }}
-            onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.borderColor = ''; }}>
-            {t.heroDownloadCV}
           </a>
         </div>
       </div>
@@ -68,9 +54,7 @@ export default function Hero() {
         borderRadius: 18, overflow: 'hidden',
         border: '2px solid var(--border)',
         transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-      }}
-        onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.03)'; e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.2)'; }}
-        onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = ''; }}>
+      }}>
         <img src={profileImg} alt="Ta Quang Chien" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
       </div>
     </section>
