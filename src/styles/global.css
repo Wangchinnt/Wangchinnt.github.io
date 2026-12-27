@@ -215,6 +215,10 @@ footer a:hover {
 }
 
 .hero-grid {
+  position: relative;
+  z-index: 1;
+  padding: 56px 0 40px;
+  animation: fadeUp 0.6s ease both;
   display: grid;
   grid-template-columns: 1fr 280px;
   gap: 48px;
@@ -288,6 +292,93 @@ footer a:hover {
 }
 
 .lab-rain-near { animation-duration: 1s; }
+
+/* Desktop: intro and artwork share one screen. The text sits left, the room right, both over the skyline. */
+@media (min-width: 1200px) {
+  :root {
+    --nav-h: 67px;
+    --stage-half: 620px;
+    --stage-gutter: max(32px, calc(50vw - var(--stage-half)));
+  }
+
+  .site-nav {
+    margin: 0 calc(50% - 50vw);
+    padding: 16px var(--stage-gutter) !important;
+  }
+
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    width: 100vw;
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100svh - var(--nav-h));
+    margin: 0 0 40px calc(50% - 50vw);
+    padding: 0 var(--stage-gutter) clamp(12px, calc(50vh - 340px), var(--stage-drop, 64px));
+  }
+
+  /* solid panel: the skyline's lit windows run behind the text otherwise */
+  .hero-grid {
+    --s: 4px;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    width: 448px;
+    padding: 28px;
+    background: var(--panel);
+    box-shadow:
+      0 calc(var(--s) * -1) 0 0 var(--px-line), 0 var(--s) 0 0 var(--px-line),
+      calc(var(--s) * -1) 0 0 0 var(--px-line), var(--s) 0 0 0 var(--px-line);
+  }
+
+  .hero-avatar {
+    order: -1;
+    justify-self: start;
+    width: 168px;
+    height: 168px;
+  }
+
+  .hero-title { font-size: 52px; white-space: nowrap; }
+
+  .lab-scene {
+    --room-center: calc(100vw - var(--stage-gutter) - 190 * var(--px));
+    position: absolute;
+    inset: 0;
+    height: auto;
+    min-height: calc(322 * var(--px));
+    margin: 0;
+    background-repeat: repeat-x;
+    background-position: left calc(var(--room-center) - 650 * var(--px)) bottom;
+  }
+
+  .lab-room {
+    top: auto;
+    bottom: 0;
+    left: calc(var(--room-center) - 190 * var(--px));
+  }
+}
+
+@media (min-width: 1200px) and (max-height: 799px) {
+  .hero-grid { gap: 20px; }
+  .hero-avatar { width: 112px; height: 112px; }
+}
+
+@media (min-width: 1200px) and (max-width: 1339px) {
+  .hero-grid { width: 436px; padding-left: 24px; padding-right: 24px; }
+}
+
+/* Laptops: a 2px room would not fit beside the text or under the nav */
+@media (min-width: 1200px) and (max-width: 1279px), (min-width: 1200px) and (max-height: 719px) {
+  :root { --stage-half: 560px; }
+  .lab-scene { --px: 1.5px; }
+  .hero-grid { gap: 16px; padding-top: 18px; padding-bottom: 18px; }
+}
+
+@media (min-width: 1800px) and (min-height: 1100px) {
+  :root { --stage-half: 860px; --stage-drop: 180px; }
+  .lab-scene { --px: 3px; }
+  .hero-grid { width: 520px; padding: 36px; }
+  .hero-title { font-size: 58px; }
+}
 
 /* ---- Spot art and sprites ---- */
 .section-art {

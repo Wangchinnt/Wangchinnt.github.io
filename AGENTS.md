@@ -44,7 +44,7 @@ Repo must be named `Wangchinnt.github.io` and Pages source set to "GitHub Action
 Isometric 2.5D pixel art, cozy-futuristic. Palette: deep navy, slate blue, teal, sage, warm amber, coral, cream (no neon purple/pink).
 
 - **Pixel art** lives in `src/assets/pixel/`, saved at 1x and scaled only by whole numbers with `image-rendering: pixelated`.
-- **Hero artwork** — `src/components/LabScene.jsx`: full-bleed Taipei backdrop + research room. Dark theme = rainy night, light theme = morning. `--px` in `.lab-scene` is the size of one art pixel (2px desktop, 1px mobile). `--bg` must equal the top colour of `city-*.png`.
+- **Hero artwork** — `src/components/LabScene.jsx`: full-bleed Taipei backdrop + research room. Dark theme = rainy night, light theme = morning. `--px` in `.lab-scene` is the size of one art pixel (2px desktop, 1px mobile, 1.5px on short laptops, 3px on very large screens). From 1200px wide the intro panel and the room share one screen-high stage (`.hero` in `global.css`); below that they stack. `--bg` must equal the top colour of `city-*.png`.
 - **Frames** — `.px-frame`, `.px-btn`, `.px-chip` in `global.css` (stepped corners from box-shadow). Set `--px-line` to change the outline colour. No `border-radius`.
 - **Icons** — `src/components/PixelIcon.jsx`, bitmaps written as strings.
 - **Fonts** — Pixelify Sans (name, Latin only), VT323 (badges and headings, has Vietnamese), Inter (body), JetBrains Mono (metadata).
