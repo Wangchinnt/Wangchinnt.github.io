@@ -1,11 +1,12 @@
 import { useI18n } from '../context/I18nContext';
 import Section from './Section';
+import suitcaseArt from '../assets/pixel/suitcase.png';
 
 export default function About() {
   const { t } = useI18n();
 
   return (
-    <Section id="about" badge={t.aboutBadge} badgeColor="var(--section-about)">
+    <Section id="about" badge={t.aboutBadge} badgeColor="var(--section-about)" art={{ src: suitcaseArt, w: 35, h: 44 }}>
       <p style={{ fontSize: 19, lineHeight: 1.7, color: 'var(--muted-strong)', maxWidth: 640, margin: '0 0 28px' }}>
         {t.aboutBio}
       </p>
@@ -23,19 +24,19 @@ export default function About() {
           {t.languagesLabel}
         </div>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-          <span className="hover-chip" style={{
+          <span className="hover-chip px-chip" style={{
             fontFamily: "'JetBrains Mono',monospace", fontSize: 12.5,
             color: 'var(--muted-strong)', background: 'var(--chip-bg)',
-            border: '1px solid var(--border)', padding: '6px 10px', borderRadius: 5,
+            padding: '6px 10px',
             transition: 'transform 0.2s ease, border-color 0.2s ease',
             '--chip-hover': 'var(--section-about)',
           }}>
             🇻🇳 {t.langVi}
           </span>
-          <span className="hover-chip" style={{
+          <span className="hover-chip px-chip" style={{
             fontFamily: "'JetBrains Mono',monospace", fontSize: 12.5,
             color: 'var(--muted-strong)', background: 'var(--chip-bg)',
-            border: '1px solid var(--border)', padding: '6px 10px', borderRadius: 5,
+            padding: '6px 10px',
             transition: 'transform 0.2s ease, border-color 0.2s ease',
             '--chip-hover': 'var(--section-about)',
           }}>

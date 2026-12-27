@@ -96,8 +96,8 @@
     { "year": "Tháng 4/2026", "title": "Top 50 Chung kết Hackathon lần thứ 7 của Harvard Health Systems Innovation Lab", "org": "Vietnam Hub — đồng tổ chức bởi Harvard T.H. Chan School of Public Health, ĐH Y Hà Nội & ĐH Phenikaa" },
     { "year": "2020", "title": "Giải Nhì Cuộc thi Khoa học, Kỹ thuật cấp Quốc gia", "org": "Bộ Giáo dục và Đào tạo" }
   ],
-  "baymax": {
-    "hero": "Chào bạn! Mình là Baymax, hướng dẫn viên của bạn 🤖",
+  "companion": {
+    "hero": "Chào bạn! Mình là Poco, hướng dẫn viên của bạn 🤖",
     "about": "Cử nhân CS — xây tương lai. Đỉnh thế!",
     "skills": "Python, YOLO, Docker... toàn đồ xịn!",
     "projects": "Mấy dự án này nhìn phê quá! 🔥 Bấm thử đi!",

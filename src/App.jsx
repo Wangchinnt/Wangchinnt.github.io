@@ -12,7 +12,7 @@ import Honors from './components/Honors';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import FunEffects from './components/FunEffects';
-import Baymax from './components/Baymax';
+import Companion from './components/Companion';
 
 export default function App() {
   const [funMode, setFunMode] = useState(() => {
@@ -32,9 +32,9 @@ export default function App() {
     <HelmetProvider>
       <ThemeProvider>
         <I18nProvider>
-          <div className="container">
+          <div className={funMode ? 'container' : 'container calm'}>
             <Navbar funMode={funMode} onToggleFun={toggleFun} />
-            <Hero />
+            <Hero animated={funMode} />
             <About />
             <Skills />
             <Projects />
@@ -44,7 +44,7 @@ export default function App() {
           </div>
           <Footer />
           <FunEffects enabled={funMode} />
-          <Baymax enabled={funMode} />
+          <Companion enabled={funMode} />
         </I18nProvider>
       </ThemeProvider>
     </HelmetProvider>

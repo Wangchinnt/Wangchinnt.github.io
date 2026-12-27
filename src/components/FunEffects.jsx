@@ -1,12 +1,7 @@
 import { useEffect, useRef } from 'react';
 
-const COLORS = ['#f28fd0', '#8fb8ff', '#6ee7c8', '#f6b26b', '#c084fc'];
-const BLOB_COLORS = [
-  'rgba(110,231,200,0.07)',
-  'rgba(143,184,255,0.07)',
-  'rgba(242,111,208,0.07)',
-  'rgba(246,178,107,0.07)',
-];
+const COLORS = ['#f5a78c', '#a6bdd2', '#63cbb2', '#f0b25a', '#afbf94'];
+const MOTE_COLORS = ['#63cbb2', '#a6bdd2', '#f5a78c', '#f0b25a'];
 
 export default function FunEffects({ enabled }) {
   const lastTimeRef = useRef(0);
@@ -23,11 +18,11 @@ export default function FunEffects({ enabled }) {
       lastTimeRef.current = now;
 
       const el = document.createElement('div');
-      const size = 4 + Math.random() * 6;
+      const size = 4 * (1 + Math.floor(Math.random() * 2));
       const color = COLORS[Math.floor(Math.random() * COLORS.length)];
       el.style.cssText = `
         position:fixed; left:${e.clientX}px; top:${e.clientY}px;
-        width:${size}px; height:${size}px; border-radius:50%;
+        width:${size}px; height:${size}px;
         background:${color}; pointer-events:none;
         animation:sparkleAnim ${0.5 + Math.random() * 0.4}s ease-out forwards;
       `;
@@ -45,24 +40,23 @@ export default function FunEffects({ enabled }) {
   useEffect(() => {
     if (!enabled) return;
     const container = document.createElement('div');
-    container.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;';
+    container.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;';
     document.body.appendChild(container);
 
-    for (let i = 0; i < 5; i++) {
-      const blob = document.createElement('div');
-      const size = 80 + Math.random() * 180;
+    for (let i = 0; i < 14; i++) {
+      const mote = document.createElement('div');
+      const size = 4 * (1 + Math.floor(Math.random() * 2));
       const x = Math.random() * 100;
       const y = Math.random() * 100;
       const duration = 10 + Math.random() * 15;
       const delay = Math.random() * -20;
-      blob.style.cssText = `
+      mote.style.cssText = `
         position:absolute; left:${x}%; top:${y}%;
-        width:${size}px; height:${size}px; border-radius:50%;
-        background:${BLOB_COLORS[i % BLOB_COLORS.length]};
-        filter:blur(50px);
-        animation:floatBlob ${duration}s ease-in-out ${delay}s infinite alternate;
+        width:${size}px; height:${size}px; opacity:0.35;
+        background:${MOTE_COLORS[i % MOTE_COLORS.length]};
+        animation:floatMote ${duration}s ease-in-out ${delay}s infinite alternate;
       `;
-      container.appendChild(blob);
+      container.appendChild(mote);
     }
 
     return () => container.remove();

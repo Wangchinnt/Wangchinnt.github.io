@@ -1,11 +1,12 @@
 import { useI18n } from '../context/I18nContext';
 import Section from './Section';
+import booksArt from '../assets/pixel/books.png';
 
 export default function Experience() {
   const { t } = useI18n();
 
   return (
-    <Section id="experience" badge={t.experienceBadge} badgeColor="var(--section-experience)">
+    <Section id="experience" badge={t.experienceBadge} badgeColor="var(--section-experience)" art={{ src: booksArt, w: 30, h: 24 }}>
       <div style={{ display: 'flex', flexDirection: 'column' }}>
         {t.experience.map((job, i) => (
           <div key={i} className="xp-row" style={{

@@ -19,7 +19,7 @@ src/
 ├── components/     One per section (Navbar, Hero, About, Skills, Projects, Experience, Honors, Contact, Footer)
 ├── context/        ThemeContext (dark/light), I18nContext (EN/VI)
 ├── i18n/           en.json, vi.json — edit to change all text
-├── assets/         profile.jpg, fonts/ (Inter + JetBrains Mono WOFF2)
+├── assets/         pixel/ (artwork), fonts/ (WOFF2)
 └── styles/         fonts.css (@font-face), global.css (CSS variables + base)
 ```
 
@@ -28,7 +28,7 @@ src/
 - **Edit text**: update `src/i18n/en.json` and `src/i18n/vi.json`
 - **Edit content/structure**: edit the component in `src/components/`
 - **Add section**: create a new component, import it in `App.jsx`
-- **Swap profile photo**: replace `src/assets/profile.jpg`
+- **Swap hero portrait**: replace `src/assets/pixel/portrait.png` (night) and `portrait-day.png`
 - **CV file**: place `TaQuangChien_CV.pdf` in `public/`
 
 ## Deployment
@@ -39,24 +39,35 @@ GitHub Actions workflow in `.github/workflows/deploy.yml`. On push to `main`:
 
 Repo must be named `Wangchinnt.github.io` and Pages source set to "GitHub Actions" in repo settings.
 
+## Visual language: The Pixel Research Lab
+
+Isometric 2.5D pixel art, cozy-futuristic. Palette: deep navy, slate blue, teal, sage, warm amber, coral, cream (no neon purple/pink).
+
+- **Pixel art** lives in `src/assets/pixel/`, saved at 1x and scaled only by whole numbers with `image-rendering: pixelated`.
+- **Hero artwork** — `src/components/LabScene.jsx`: full-bleed Taipei backdrop + research room. Dark theme = rainy night, light theme = morning. `--px` in `.lab-scene` is the size of one art pixel (2px desktop, 1px mobile). `--bg` must equal the top colour of `city-*.png`.
+- **Frames** — `.px-frame`, `.px-btn`, `.px-chip` in `global.css` (stepped corners from box-shadow). Set `--px-line` to change the outline colour. No `border-radius`.
+- **Icons** — `src/components/PixelIcon.jsx`, bitmaps written as strings.
+- **Fonts** — Pixelify Sans (name, Latin only), VT323 (badges and headings, has Vietnamese), Inter (body), JetBrains Mono (metadata).
+
 ## Fun effects
 
 Toggle in navbar (✦ Fun / ✦ Off), persisted to localStorage. Combines:
-- **Sparkle trail** — colored dots follow the mouse cursor, fade out on animation end
-- **Floating blobs** — 5 blurred gradient circles drift slowly in the background
+- **Sparkle trail** — colored squares follow the mouse cursor, fade out on animation end
+- **Floating motes** — small pixel squares drift slowly behind the content
+- **Hero loop, rain and drone** — still images are used when Fun is off or the visitor prefers reduced motion
 
-Both managed by `src/components/FunEffects.jsx` via DOM API (no state overhead).
+Sparkles and motes are managed by `src/components/FunEffects.jsx` via DOM API (no state overhead).
 
-## Baymax companion
+## Companion
 
-`src/components/Baymax.jsx` — fixed bottom-left SVG buddy (red). Uses `IntersectionObserver` to detect active section and shows a speech bubble with contextual comment (EN/VI via i18n). Idle bounce animation. 400ms debounce prevents flicker. Toggled together with Fun mode.
+`src/components/Companion.jsx` — Poco, a small lab robot fixed bottom-right (sprite strip `poco-strip.png`, 6 frames). Uses `IntersectionObserver` to detect active section and shows a speech bubble with contextual comment (EN/VI via i18n, key `companion`). 400ms debounce prevents flicker. Toggled together with Fun mode, hidden below 1200px.
 
 ## Animations
 
 - **Hero**: `fadeUp` entrance + gradient `shimmer` on name (4s loop)
 - **About / Skills / Projects / Experience / Honors / Contact**: scroll-triggered `fadeUpSlide` via `IntersectionObserver` (`src/hooks/useInView.js`)
 - **Skills tags**: staggered entrance (delay per item)
-- **Project cards**: staggered + hover lift (`translateY(-3px)` + shadow)
+- **Project cards**: staggered + hover lift (`translateY(-3px)` + frame colour)
 - **Buttons**: hover lift + underline accent
 - **Chips/badges**: hover scale + border accent
 - **Contact inputs**: focus accent border

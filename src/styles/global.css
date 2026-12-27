@@ -1,47 +1,55 @@
+/* Palette follows the Pixel Research Lab artwork: navy, slate, teal, sage, amber, coral, cream.
+   --bg must equal the top row of the city backdrop so the hero sky blends into the page. */
 :root {
-  --bg: #0d0d0f;
-  --nav-bg: rgba(13,13,15,0.85);
-  --fg: #f2f2f0;
-  --muted-strong: rgba(242,242,240,0.8);
-  --muted: rgba(242,242,240,0.65);
-  --border: rgba(242,242,240,0.12);
-  --border-soft: rgba(242,242,240,0.08);
-  --card-bg: rgba(242,242,240,0.05);
-  --chip-bg: rgba(242,242,240,0.06);
-  --accent: #6ee7c8;
-  --accent-chip: rgba(110,231,200,0.12);
-  --accent-contrast: #0d0d0f;
-  --hero-gradient: linear-gradient(90deg, #6ee7c8, #8fb8ff 60%, #f28fd0);
-  --accent-glow: rgba(110,231,200,0.3);
-  --section-about: #8fb8ff;
-  --section-skills: #f6b26b;
-  --section-work: #f28fd0;
-  --section-experience: #6ee7c8;
-  --section-honors: #f6b26b;
-  --section-contact: #8fb8ff;
+  --bg: #0b1122;
+  --nav-bg: rgba(11,17,34,0.92);
+  --panel: #111a31;
+  --fg: #f3e8cf;
+  --muted-strong: rgba(243,232,207,0.86);
+  --muted: rgba(243,232,207,0.7);
+  --border: rgba(166,189,210,0.22);
+  --border-soft: rgba(166,189,210,0.14);
+  --px-line: #2c426d;
+  --card-bg: #182544;
+  --field-bg: #0b1122;
+  --chip-bg: #182544;
+  --accent: #63cbb2;
+  --accent-chip: rgba(99,203,178,0.12);
+  --accent-contrast: #0b1122;
+  --accent-shade: #268280;
+  --hero-gradient: linear-gradient(90deg, #63cbb2, #f0b25a 60%, #e67d65);
+  --section-about: #a6bdd2;
+  --section-skills: #f0b25a;
+  --section-work: #f5a78c;
+  --section-experience: #63cbb2;
+  --section-honors: #f0b25a;
+  --section-contact: #a6bdd2;
 }
 
 [data-theme="light"] {
-  --bg: #faf9f6;
-  --nav-bg: rgba(250,249,246,0.85);
-  --fg: #1a1a1a;
-  --muted-strong: rgba(26,26,26,0.78);
-  --muted: rgba(26,26,26,0.62);
-  --border: rgba(26,26,26,0.12);
-  --border-soft: rgba(26,26,26,0.08);
-  --card-bg: rgba(26,26,26,0.04);
-  --chip-bg: rgba(26,26,26,0.05);
-  --accent: #0d9488;
-  --accent-chip: rgba(13,148,136,0.1);
-  --accent-contrast: #faf9f6;
-  --hero-gradient: linear-gradient(90deg, #0d9488, #3b6fd6 60%, #b23f8f);
-  --accent-glow: rgba(13,148,136,0.25);
-  --section-about: #3b6fd6;
-  --section-skills: #c2670f;
-  --section-work: #b23f8f;
-  --section-experience: #0d9488;
-  --section-honors: #c2670f;
-  --section-contact: #3b6fd6;
+  --bg: #fdf8e8;
+  --nav-bg: rgba(253,248,232,0.92);
+  --panel: #fffdf5;
+  --fg: #1c1a2b;
+  --muted-strong: rgba(28,26,43,0.84);
+  --muted: rgba(28,26,43,0.7);
+  --border: rgba(74,65,72,0.24);
+  --border-soft: rgba(74,65,72,0.16);
+  --px-line: #dfcfb2;
+  --card-bg: #fbf3df;
+  --field-bg: #fdf8e8;
+  --chip-bg: #f3e8cf;
+  --accent: #1a6169;
+  --accent-chip: rgba(26,97,105,0.1);
+  --accent-contrast: #fdf8e8;
+  --accent-shade: #0c2b35;
+  --hero-gradient: linear-gradient(90deg, #1a6169, #824d2d 60%, #973f40);
+  --section-about: #3a5380;
+  --section-skills: #824d2d;
+  --section-work: #973f40;
+  --section-experience: #1a6169;
+  --section-honors: #824d2d;
+  --section-contact: #3a5380;
 }
 
 html {
@@ -62,6 +70,7 @@ body {
   font-family: 'Inter', system-ui, sans-serif;
   background: var(--bg);
   color: var(--fg);
+  overflow-x: clip;
   transition: color 0.2s ease;
 }
 
@@ -149,12 +158,11 @@ footer a:hover {
 @media (hover: hover) and (pointer: fine) {
   .btn-accent:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 4px 16px var(--accent-glow);
   }
 
   .btn-outline:hover {
+    --px-line: var(--accent);
     transform: translateY(-2px);
-    border-color: var(--accent) !important;
   }
 
   .nav-btn:hover {
@@ -168,12 +176,12 @@ footer a:hover {
 
   .hover-chip:hover {
     transform: translateY(-2px);
-    border-color: var(--chip-hover) !important;
+    --px-line: var(--chip-hover);
   }
 
   .proj-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    --px-line: var(--px-hover);
   }
 
   .icon-badge:hover {
@@ -197,8 +205,8 @@ footer a:hover {
   }
 
   .hero-avatar:hover {
-    transform: scale(1.03);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    --px-line: var(--accent);
+    transform: translateY(-4px);
   }
 }
 
@@ -230,7 +238,118 @@ footer a:hover {
   align-items: start;
 }
 
+/* ---- Pixel frames: four hard shadows leave the corners empty, which reads as a stepped pixel corner ---- */
+.px-frame,
+.px-btn,
+.px-chip {
+  --s: 4px;
+  border-radius: 0;
+  box-shadow:
+    0 calc(var(--s) * -1) 0 0 var(--px-line), 0 var(--s) 0 0 var(--px-line),
+    calc(var(--s) * -1) 0 0 0 var(--px-line), var(--s) 0 0 0 var(--px-line);
+}
+
+.px-btn { --s: 3px; margin: 3px; }
+.px-btn.btn-accent { --px-line: var(--accent-shade); }
+.px-chip { --s: 2px; margin: 2px; }
+
+/* ---- Hero artwork ---- */
+.lab-scene {
+  --px: 2px;
+  position: relative;
+  width: 100vw;
+  height: calc(338 * var(--px));
+  margin: calc(-24 * var(--px)) 0 40px calc(50% - 50vw);
+  /* the backdrop's window view is 10 art pixels left of the room's centre */
+  background-position: calc(50% - 10 * var(--px)) 0;
+  background-size: calc(1280 * var(--px)) auto;
+  image-rendering: pixelated;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lab-room {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 190 * var(--px));
+  width: calc(380 * var(--px));
+  height: calc(322 * var(--px));
+  max-width: none;
+  image-rendering: pixelated;
+}
+
+.lab-rain {
+  position: absolute;
+  inset: 0;
+  background-size: calc(96 * var(--px)) calc(128 * var(--px));
+  animation: rainFall 1.6s steps(32) infinite;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+
+.lab-rain-near { animation-duration: 1s; }
+
+/* ---- Spot art and sprites ---- */
+.section-art {
+  position: absolute;
+  right: 28px;
+  bottom: calc(100% + 4px);
+  transform: translateY(44px);
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.section-art-hang {
+  top: 0;
+  bottom: auto;
+  transform: none;
+}
+
+.section-drone,
+.companion-sprite {
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  animation: spriteRun calc(var(--frames) * 0.14s) steps(var(--frames)) infinite;
+}
+
+.section-drone {
+  --frames: 4;
+  --frame-w: 174px;
+  position: absolute;
+  right: 24px;
+  top: -44px;
+  width: 174px;
+  height: 100px;
+  background-size: 696px 100px;
+  pointer-events: none;
+}
+
+.calm .section-drone { animation: none; }
+
+.companion-sprite {
+  --frames: 6;
+  --frame-w: 76px;
+  width: 76px;
+  height: 90px;
+  margin-left: auto;
+  background-size: 456px 90px;
+}
+
+.companion-tail {
+  position: absolute;
+  right: 32px;
+  bottom: -12px;
+  width: 8px;
+  height: 8px;
+  background: var(--px-line);
+}
+
 @media (max-width: 720px) {
+  .lab-scene { --px: 1px; margin-top: 0; margin-bottom: 28px; }
+
+  .section-art,
+  .section-drone { zoom: 0.5; }
+
   .nav-links {
     display: none !important;
   }
@@ -342,9 +461,15 @@ footer a:hover {
   }
 }
 
-/* Baymax's speech bubble overlaps the 900px content column on narrow screens */
+/* Smallest phones: keep the name in the navbar on two lines */
+@media (max-width: 380px) {
+  .nav-actions { gap: 6px; }
+  .nav-btn { padding: 9px 8px; }
+}
+
+/* The companion's speech bubble overlaps the 900px content column on narrow screens */
 @media (max-width: 1199px) {
-  .baymax-widget {
+  .companion-widget {
     display: none;
   }
 }
@@ -375,7 +500,7 @@ footer a:hover {
   100% { opacity: 0; transform: scale(0.2) translateY(-40px); }
 }
 
-@keyframes floatBlob {
+@keyframes floatMote {
   0% { transform: translate(0, 0) scale(1); }
   25% { transform: translate(40px, -50px) scale(1.15); }
   50% { transform: translate(-30px, 30px) scale(0.9); }
@@ -383,9 +508,12 @@ footer a:hover {
   100% { transform: translate(-20px, 40px) scale(1); }
 }
 
-@keyframes baymaxBounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+@keyframes spriteRun {
+  to { background-position-x: calc(var(--frames) * var(--frame-w) * -1); }
+}
+
+@keyframes rainFall {
+  to { background-position-y: calc(128 * var(--px)); }
 }
 
 @keyframes shimmer {

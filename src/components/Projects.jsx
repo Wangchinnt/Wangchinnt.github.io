@@ -1,10 +1,12 @@
 import { useTheme } from '../context/ThemeContext';
 import { useI18n } from '../context/I18nContext';
 import Section from './Section';
+import PixelIcon from './PixelIcon';
+import droneStrip from '../assets/pixel/drone-strip.png';
 
-const projectColorsDark = ['#f28fd0', '#8fb8ff', '#f6b26b'];
-const projectColorsLight = ['#b23f8f', '#3b6fd6', '#c2670f'];
-const projectIcons = ['♥', '◎', '★'];
+const projectColorsDark = ['#f5a78c', '#a6bdd2', '#f0b25a'];
+const projectColorsLight = ['#973f40', '#3a5380', '#824d2d'];
+const projectIcons = ['heart', 'detect', 'gamepad'];
 const projectStatic = [
   { githubUrl: 'https://github.com/Wangchinnt', demoUrl: '#', tags: ['rPPG', 'Computer Vision', 'Healthcare'] },
   { githubUrl: 'https://github.com/Wangchinnt', demoUrl: '#', tags: ['YOLOv11', 'MobileNetV3', 'RTX 3060'] },
@@ -21,24 +23,25 @@ export default function Projects() {
 
   return (
     <Section id="work" badge={t.workBadge} badgeColor="var(--section-work)">
+      <div className="section-drone" aria-hidden="true" style={{ backgroundImage: `url(${droneStrip})` }} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
         {projects.map((proj, i) => (
-          <div key={i} className="proj-card" style={{
+          <div key={i} className="proj-card px-frame" style={{
             display: 'block',
-            border: '1px solid var(--border)', borderTop: `3px solid ${proj.color}`,
-            borderRadius: 10, background: 'var(--card-bg)',
-            transition: 'box-shadow 0.25s ease, transform 0.25s ease',
+            borderTop: `4px solid ${proj.color}`,
+            background: 'var(--card-bg)', '--px-hover': proj.color,
+            transition: 'transform 0.25s ease',
             cursor: 'default',
           }}>
             <div className="proj-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 20, marginBottom: 6 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <span className="icon-badge" style={{
-                  width: 34, height: 34, borderRadius: 9, background: proj.color,
+                  width: 34, height: 34, background: proj.color,
                   color: 'var(--accent-contrast)', display: 'flex', alignItems: 'center',
                   justifyContent: 'center', fontSize: 16, flexShrink: 0,
                   transition: 'transform 0.2s ease',
                 }}>
-                  {proj.icon}
+                  <PixelIcon name={proj.icon} />
                 </span>
                 <div style={{ fontSize: 19, fontWeight: 700 }}>{proj.name}</div>
               </div>
@@ -58,7 +61,7 @@ export default function Projects() {
                   <span key={ti} style={{
                     fontFamily: "'JetBrains Mono',monospace", fontSize: 11.5,
                     color: proj.color, background: 'var(--accent-chip)',
-                    padding: '4px 9px', borderRadius: 4,
+                    padding: '4px 9px',
                     transition: 'background 0.2s ease',
                   }}>
                     {tag}

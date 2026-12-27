@@ -12,7 +12,7 @@ const navItems = [
 
 const navBtnStyle = {
   fontFamily: "'JetBrains Mono',monospace", color: 'var(--fg)',
-  background: 'transparent', border: '1px solid var(--border)', borderRadius: 6,
+  background: 'transparent', border: '2px solid var(--px-line)', borderRadius: 0,
   cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0,
   transition: 'transform 0.15s, border-color 0.2s',
 };
@@ -77,7 +77,7 @@ export default function Navbar({ funMode, onToggleFun }) {
           {navItems.map(item => (
             <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
               <span style={{
-                width: 6, height: 6, borderRadius: '50%',
+                width: 6, height: 6,
                 background: item.color, flexShrink: 0
               }} />
               {t[item.key]}
