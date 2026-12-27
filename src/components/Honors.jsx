@@ -1,7 +1,8 @@
 import { useI18n } from '../context/I18nContext';
 import Section from './Section';
+import PixelIcon from './PixelIcon';
 
-const honorIcons = ['🏆', '🥈'];
+const honorIcons = ['trophy', 'medal'];
 
 export default function Honors() {
   const { t } = useI18n();
@@ -14,11 +15,11 @@ export default function Honors() {
         {honors.map((honor, i) => (
           <div key={i} className="honor-row">
             <span className="icon-badge" style={{
-              width: 34, height: 34, borderRadius: 9, background: 'var(--chip-bg)',
+              width: 34, height: 34, background: 'var(--chip-bg)',
               display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16,
               transition: 'transform 0.2s ease',
             }}>
-              {honor.icon}
+              <PixelIcon name={honor.icon} />
             </span>
             <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 13, color: 'var(--muted)', paddingTop: 8 }}>
               {honor.year}

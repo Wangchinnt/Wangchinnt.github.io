@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useI18n } from '../context/I18nContext';
 import Section from './Section';
+import lanternArt from '../assets/pixel/lantern.png';
 import emailjs from '@emailjs/browser';
 
 export default function Contact() {
@@ -25,8 +26,8 @@ export default function Contact() {
   };
 
   return (
-    <Section id="contact" badge={t.contactBadge} badgeColor="var(--section-contact)">
-      <h2 style={{ fontSize: 38, fontWeight: 800, margin: '0 0 20px', letterSpacing: '-0.01em' }}>
+    <Section id="contact" badge={t.contactBadge} badgeColor="var(--section-contact)" art={{ src: lanternArt, w: 25, h: 42, hang: true }}>
+      <h2 style={{ fontFamily: "'VT323',monospace", fontSize: 48, lineHeight: 1, fontWeight: 400, margin: '0 0 20px' }}>
         {t.contactHeading}
       </h2>
       <p style={{ fontSize: 16, color: 'var(--muted)', margin: '0 0 28px', maxWidth: 480 }}>
@@ -40,8 +41,8 @@ export default function Contact() {
             required className="field"
             style={{
               fontFamily: "'Inter',sans-serif", fontSize: 14.5, color: 'var(--fg)',
-              background: 'var(--card-bg)', border: '1px solid var(--border)',
-              borderRadius: 6, padding: '12px 14px', outline: 'none',
+              background: 'var(--field-bg)', border: '3px solid var(--px-line)',
+              borderRadius: 0, padding: '12px 14px', outline: 'none',
               transition: 'border-color 0.2s ease',
             }}
           />
@@ -51,8 +52,8 @@ export default function Contact() {
             required className="field"
             style={{
               fontFamily: "'Inter',sans-serif", fontSize: 14.5, color: 'var(--fg)',
-              background: 'var(--card-bg)', border: '1px solid var(--border)',
-              borderRadius: 6, padding: '12px 14px', outline: 'none',
+              background: 'var(--field-bg)', border: '3px solid var(--px-line)',
+              borderRadius: 0, padding: '12px 14px', outline: 'none',
               transition: 'border-color 0.2s ease',
             }}
           />
@@ -62,24 +63,24 @@ export default function Contact() {
             required rows={4} className="field"
             style={{
               fontFamily: "'Inter',sans-serif", fontSize: 14.5, color: 'var(--fg)',
-              background: 'var(--card-bg)', border: '1px solid var(--border)',
-              borderRadius: 6, padding: '12px 14px', outline: 'none', resize: 'vertical',
+              background: 'var(--field-bg)', border: '3px solid var(--px-line)',
+              borderRadius: 0, padding: '12px 14px', outline: 'none', resize: 'vertical',
               transition: 'border-color 0.2s ease',
             }}
           />
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
-            <button type="submit" disabled={status === 'sending'} className="btn-accent" style={{
+            <button type="submit" disabled={status === 'sending'} className="btn-accent px-btn" style={{
               fontFamily: "'Inter',sans-serif", fontWeight: 600, fontSize: 14,
               color: 'var(--accent-contrast)', background: status === 'sending' ? 'var(--muted)' : 'var(--accent)',
-              border: 'none', borderRadius: 6, padding: '12px 22px', cursor: status === 'sending' ? 'not-allowed' : 'pointer',
+              border: 'none', padding: '12px 22px', cursor: status === 'sending' ? 'not-allowed' : 'pointer',
               transition: 'transform 0.2s ease, box-shadow 0.2s ease',
             }}>
               {t.formSend}
             </button>
-            <a href="./TaQuangChien_CV.pdf" download className="btn-outline" style={{
+            <a href="./TaQuangChien_CV.pdf" download className="btn-outline px-btn" style={{
               fontFamily: "'Inter',sans-serif", fontWeight: 600, fontSize: 14,
-              color: 'var(--fg)', border: '1px solid var(--border)',
-              padding: '12px 22px', borderRadius: 6,
+              color: 'var(--fg)',
+              padding: '12px 22px',
               transition: 'transform 0.2s ease, border-color 0.2s ease',
             }}>
               {t.formCv}
@@ -93,7 +94,7 @@ export default function Contact() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12, fontFamily: "'JetBrains Mono',monospace", fontSize: 14.5 }}>
           <a href="mailto:tqchien@ictu.edu.vn" className="hover-link" style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--fg)', transition: 'color 0.2s ease', '--hover-color': 'var(--section-contact)' }}>
             <span style={{
-              width: 36, height: 36, borderRadius: 9, background: 'var(--chip-bg)',
+              width: 36, height: 36, background: 'var(--chip-bg)',
               border: '1px solid var(--border)', display: 'flex', alignItems: 'center',
               justifyContent: 'center', flexShrink: 0
             }}>
@@ -106,7 +107,7 @@ export default function Contact() {
           </a>
           <a href="https://github.com/Wangchinnt" target="_blank" rel="noreferrer" className="hover-link" style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--fg)', transition: 'color 0.2s ease', '--hover-color': 'var(--section-contact)' }}>
             <span style={{
-              width: 36, height: 36, borderRadius: 9, background: 'var(--chip-bg)',
+              width: 36, height: 36, background: 'var(--chip-bg)',
               border: '1px solid var(--border)', display: 'flex', alignItems: 'center',
               justifyContent: 'center', flexShrink: 0
             }}>
@@ -118,7 +119,7 @@ export default function Contact() {
           </a>
           <a href="https://linkedin.com/in/wangchinnt" target="_blank" rel="noreferrer" className="hover-link" style={{ display: 'flex', alignItems: 'center', gap: 12, color: 'var(--fg)', transition: 'color 0.2s ease', '--hover-color': 'var(--section-contact)' }}>
             <span style={{
-              width: 36, height: 36, borderRadius: 9, background: '#0A66C2',
+              width: 36, height: 36, background: '#0A66C2',
               display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
             }}>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="#ffffff">
